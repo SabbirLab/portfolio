@@ -43,8 +43,8 @@
 
     /* header */
     .site-header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .3s}
-    .brand{font-weight:800;font-size:1.25rem;letter-spacing:.02em;display:inline-flex;align-items:center;gap:10px}
-    .brand-avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 22%;border:1px solid var(--line)}
+    .brand{font-weight:800;font-size:1.25rem;letter-spacing:.02em;display:inline-flex;align-items:center}
+    .brand-avatar{margin-right:10px;width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:center 22%;border:1px solid var(--line)}
     .brand span{color:var(--accent)}
     .nav-links{display:flex;gap:20px;align-items:center;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
     .nav-links a{color:var(--muted);transition:color .2s}
@@ -58,21 +58,29 @@
     .menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
     /* hero */
-    .hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
     .hero-topline{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;color:var(--muted);display:flex;align-items:center;gap:10px;margin-bottom:34px;text-transform:uppercase}
     .topline-year{margin-left:auto}
     .status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
     .eyebrow{font-family:var(--mono);font-size:.75rem;letter-spacing:.2em;color:var(--accent);margin-bottom:18px;text-transform:uppercase}
-    .hero-title{font-size:clamp(2.6rem,7vw,5.2rem);font-weight:800;line-height:1.05;letter-spacing:-.02em}
-    .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:44px}
-    .hero-intro{max-width:460px;color:var(--muted);font-size:1.05rem}
     .hero-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
     .pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:10px 16px;color:var(--text);background:transparent;transition:background .2s,color .2s,border-color .2s}
     .pill:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-    .round-link{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border:1px solid var(--line);border-radius:50%;color:var(--accent);flex-shrink:0;transition:background .2s}
-    .round-link:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-    .round-link .ic{margin:0;width:20px;height:20px}
-    .hero-index{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--muted);margin-top:70px;border-top:1px solid var(--line);padding-top:16px;text-transform:uppercase}
+
+    /* hero: signal intro */
+    .hero{position:relative;min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:48px;padding-bottom:48px}
+    .hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+    .hero-inner{position:relative;z-index:1;width:100%}
+    .hero-name{font-size:clamp(3rem,15vw,10.5rem);font-weight:800;line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:10px 0 26px;background:linear-gradient(180deg,var(--text) 35%,color-mix(in srgb,var(--text) 30%,var(--bg)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;transition:opacity .6s ease}
+    .hero-name span{display:inline-block}
+    .hero-pending .hero-name{opacity:0;animation:heroFailsafe .01s 6.5s forwards}
+    @keyframes heroFailsafe{to{opacity:1}}
+    .hero-role{font-size:clamp(1.05rem,2.4vw,1.6rem);font-weight:700;letter-spacing:-.01em}
+    .hero-role .muted{font-weight:500}
+    .hero-proof{color:var(--muted);margin-top:8px;max-width:620px}
+    .hero-proof .accent{font-weight:700}
+    .hero-ctrl{position:absolute;right:24px;bottom:20px;z-index:2;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:8px 14px;cursor:pointer;transition:color .2s,border-color .2s}
+    .hero-ctrl:hover{color:var(--accent);border-color:var(--accent)}
+    .hero-ctrl[hidden]{display:none}
 
     /* about */
     .about-grid{display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:start}
@@ -219,7 +227,6 @@
     @media(max-width:860px){
       .about-grid,.education-grid,.project-grid,.achievement-grid,.contact-grid{grid-template-columns:1fr}
       .about-portrait,.portrait-fallback{width:min(240px,80%);height:auto;margin-inline:auto}
-      .hero-bottom{flex-direction:column;align-items:flex-start}
       .about-meta{grid-template-columns:1fr}
       .topline-year{display:none}
       .cv-card{grid-template-columns:1fr;gap:18px}
@@ -230,6 +237,15 @@
     }
   </style>
   <script>
+    (function () {
+      try {
+        var c = navigator.connection;
+        var low = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || (c && c.saveData);
+        var seen = false; try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && !seen && !low) document.documentElement.classList.add('hero-pending');
+      } catch (e) {}
+    })();
     (function () { try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {} })();
     function fb(img, text) {
       var d = document.createElement('div');
@@ -266,23 +282,22 @@
   </header>
 
   <main id="main">
-    <section class="hero section-wrap" id="home">
-      <div class="hero-topline"><span class="status-dot"></span> Available for research and collaboration <span class="topline-year">Bangladesh, 2026</span></div>
-      <p class="eyebrow">Hello, I'm Sabbir Ahmed</p>
-      <h1 class="hero-title">Building ideas<br>into <span class="accent">real-world</span><br>engineering.</h1>
-      <div class="hero-bottom">
-        <div>
-          <p class="hero-intro">EEE undergraduate at United International University, exploring embedded systems, robotics, intelligent networks, and the intersection of hardware and software.</p>
-          <div class="hero-links">
-            <a class="pill" href="https://github.com/SabbirLab" target="_blank" rel="noopener noreferrer">GitHub<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="pill" href="https://www.linkedin.com/in/sabbirahmed360/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="pill" href="#cv">CV</a>
-            <a class="pill" href="mailto:sahmedeee7@gmail.com">Email</a>
-          </div>
+    <section class="hero" id="home" data-signal-hero>
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-inner section-wrap">
+        <div class="hero-topline"><span class="status-dot"></span> Available for research and collaboration <span class="topline-year">Bangladesh, 2026</span></div>
+        <h1 class="hero-name"><span>Sabbir</span> <span>Ahmed</span></h1>
+        <p class="hero-role">EEE undergraduate <span class="muted">in embedded systems, robotics and networks</span></p>
+        <p class="hero-proof">UIU Mars Rover Team: <span class="accent">3rd worldwide at URC 2026</span> (team result). Researcher at CENTeR, United International University.</p>
+        <div class="hero-links">
+          <a class="pill" href="https://github.com/SabbirLab" target="_blank" rel="noopener noreferrer">GitHub<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="pill" href="https://www.linkedin.com/in/sabbirahmed360/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a class="pill" href="#cv">CV</a>
+          <a class="pill" href="mailto:sahmedeee7@gmail.com">Email</a>
         </div>
-        <a class="round-link" href="#about" aria-label="Scroll to about"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
       </div>
-      <div class="hero-index"><span>Engineering</span><span>Research, robotics</span></div>
+      <button class="hero-ctrl hero-skip" type="button" hidden>Skip intro</button>
+      <button class="hero-ctrl hero-replay" type="button" hidden>Replay intro</button>
     </section>
 
     <section class="about section-wrap section-pad" id="about">
@@ -363,20 +378,20 @@
           </div>
         </article>
 
-      <article class="project-card">
-          <div class="project-visual visual-wifi"><span>07</span><div class="signal-rings"></div><b>Course<br>Project</b><img class="project-photo" src="assets/autocad.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></div>
+        <article class="project-card">
+          <div class="project-visual visual-wifi"><span>07</span><div class="signal-rings"></div><b>Course<br>project</b><img class="project-photo" src="assets/autocad.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></div>
           <div class="project-info">
-            <div class="project-tags"><span>Autocad project</span><span>Academmic Course</span></div>
-            <h3>Electrical Design and Planning of a Multi-Storey Residential Building⚡🏢</h3>
+            <div class="project-tags"><span>AutoCAD</span><span>Academic course</span></div>
+            <h3>Electrical Design and Planning of a Multi-Storey Residential Building</h3>
             <p>This project presents the complete electrical design and planning of a 6-storey residential building, including lighting calculations, electrical load analysis, conduit layout, switchboard design, SDB/MDB calculations, single line diagram (SLD), earthing system, lightning protection, and fire safety planning. The project focuses on ensuring safety, efficiency, functionality, and compliance with standard electrical engineering practices.</p>
-             <div class="project-links"><a href="https://github.com/SabbirLab/multi-storey-building-electrical-design" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+            <div class="project-links"><a href="https://github.com/SabbirLab/multi-storey-building-electrical-design" target="_blank" rel="noopener noreferrer">View on GitHub<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
           </div>
         </article>
 
         <article class="project-card">
           <div class="project-visual visual-dsp"><span>08</span><div class="waveform"></div><b>Small<br>builds</b><img class="project-photo" src="assets/project-builds.jpg" alt="" loading="lazy" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()"></div>
           <div class="project-info">
-            <div class="project-tags"><span>ESP32</span><span>MATLAB</span><span>Circuits</span></div>
+            <div class="project-tags"><span>ESP32</span><span>ESP-NOW</span></div>
             <h3>More Hands-on Builds</h3>
             <p>An ESP32 RC car driven over ESP-NOW.</p>
             <div class="project-links"><a href="https://github.com/SabbirLab/Sabbir-Ahmed" target="_blank" rel="noopener noreferrer">Browse GitHub<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
@@ -399,7 +414,6 @@
       <div class="section-heading"><span class="section-number">04</span><h2>Milestones and <span class="muted">recognition.</span></h2></div>
       <div class="achievement-grid">
 
-
         <article class="achievement-card">
           <div class="achievement-media"><img src="assets/arc-2025-trophies.jpg" alt="Three ARC'25 trophies on wooden bases in an auditorium in Ankara" width="1170" height="861" loading="lazy"></div>
           <div class="achievement-body">
@@ -410,9 +424,8 @@
           </div>
         </article>
 
-
         <article class="achievement-card">
-           <div class="achievement-media"><img src="assets/urc-2025.jpg" alt="UIU Mars Rover Team celebrating with Bangladesh and UIU flags at URC 2025" width="1469" height="1170" loading="lazy"></div>
+          <div class="achievement-media"><img src="assets/urc-2025.jpg" alt="UIU Mars Rover Team celebrating with Bangladesh and UIU flags at URC 2025" width="1469" height="1170" loading="lazy"></div>
           <div class="achievement-body">
             <span class="achievement-year">2025, URC</span>
             <strong class="achievement-stat">06<span>th</span></strong>
@@ -420,8 +433,6 @@
             <p>University Rover Challenge 2025: 6th worldwide and Best Asian Team for the fourth consecutive year. Science Task: 100/100 and Best Scientists Team recognition.</p>
           </div>
         </article>
-
-        
 
         <article class="achievement-card">
           <div class="achievement-media"><img src="assets/uiu-waiver.jpg" alt="United International University" width="1170" height="420" loading="lazy"></div>
@@ -666,5 +677,6 @@
       }
     })();
   </script>
+  <script src="signal-hero.js"></script>
 </body>
 </html>
