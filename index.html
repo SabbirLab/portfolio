@@ -12,7 +12,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310110f'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%23c9f24d'%3ESA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg:#10110f; --bg-soft:#171816; --card:#1b1c1a; --line:rgba(255,255,255,.08);
@@ -66,21 +66,29 @@
     .pill{display:inline-flex;align-items:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:10px 16px;color:var(--text);background:transparent;transition:background .2s,color .2s,border-color .2s}
     .pill:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 
-    /* hero: signal intro */
-    .hero{position:relative;min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:48px;padding-bottom:48px}
+    /* hero: signal intro with portrait */
+    .hero{position:relative;min-height:calc(100svh - 66px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-top:40px;padding-bottom:48px}
     .hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
     .hero-inner{position:relative;z-index:1;width:100%}
-    .hero-name{font-size:clamp(3rem,15vw,10.5rem);font-weight:800;line-height:.95;letter-spacing:-.04em;text-transform:uppercase;margin:10px 0 26px;background:linear-gradient(180deg,var(--text) 35%,color-mix(in srgb,var(--text) 30%,var(--bg)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;transition:opacity .6s ease}
+    .hero-grid{display:grid;gap:40px;align-items:center}
+    .has-portrait .hero-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+    .hero-name{font-family:'DM Serif Display',Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(3.2rem,10vw,8.6rem);line-height:.98;letter-spacing:-.015em;margin:8px 0 22px;background:linear-gradient(180deg,var(--text) 40%,color-mix(in srgb,var(--text) 38%,var(--bg)) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;transition:opacity .6s ease}
     .hero-name span{display:inline-block}
-    .hero-pending .hero-name{opacity:0;animation:heroFailsafe .01s 6.5s forwards}
+    .hero-portrait{margin:0;justify-self:end;width:min(100%,400px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:1px solid var(--line);background:var(--bg-soft);transition:opacity .7s ease}
+    .hero-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 22%;filter:grayscale(12%) contrast(1.03)}
+    .hero-pending .hero-name,.hero-pending .hero-portrait{opacity:0;animation:heroFailsafe .01s 6.5s forwards}
     @keyframes heroFailsafe{to{opacity:1}}
-    .hero-role{font-size:clamp(1.05rem,2.4vw,1.6rem);font-weight:700;letter-spacing:-.01em}
+    .hero-role{font-size:clamp(1.05rem,2.4vw,1.55rem);font-weight:700;letter-spacing:-.01em}
     .hero-role .muted{font-weight:500}
     .hero-proof{color:var(--muted);margin-top:8px;max-width:620px}
     .hero-proof .accent{font-weight:700}
     .hero-ctrl{position:absolute;right:24px;bottom:20px;z-index:2;font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:8px 14px;cursor:pointer;transition:color .2s,border-color .2s}
     .hero-ctrl:hover{color:var(--accent);border-color:var(--accent)}
     .hero-ctrl[hidden]{display:none}
+    @media(max-width:860px){
+      .has-portrait .hero-grid{grid-template-columns:1fr;gap:22px}
+      .hero-portrait{order:-1;justify-self:start;width:150px}
+    }
 
     /* about */
     .about-grid{display:grid;grid-template-columns:300px 1fr;gap:60px;align-items:start}
@@ -282,18 +290,25 @@
   </header>
 
   <main id="main">
-    <section class="hero" id="home" data-signal-hero>
+    <section class="hero has-portrait" id="home" data-signal-hero>
       <canvas class="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-inner section-wrap">
         <div class="hero-topline"><span class="status-dot"></span> Available for research and collaboration <span class="topline-year">Bangladesh, 2026</span></div>
-        <h1 class="hero-name"><span>Sabbir</span> <span>Ahmed</span></h1>
-        <p class="hero-role">EEE undergraduate <span class="muted">in embedded systems, robotics and networks</span></p>
-        <p class="hero-proof">UIU Mars Rover Team: <span class="accent">3rd worldwide at URC 2026</span> (team result). Researcher at CENTeR, United International University.</p>
-        <div class="hero-links">
-          <a class="pill" href="https://github.com/SabbirLab" target="_blank" rel="noopener noreferrer">GitHub<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <a class="pill" href="https://www.linkedin.com/in/sabbirahmed360/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
-          <a class="pill" href="#cv">CV</a>
-          <a class="pill" href="mailto:sahmedeee7@gmail.com">Email</a>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-name"><span>Sabbir</span> <span>Ahmed</span></h1>
+            <p class="hero-role">EEE undergraduate <span class="muted">in embedded systems, robotics and networks</span></p>
+            <p class="hero-proof">UIU Mars Rover Team: <span class="accent">3rd worldwide at URC 2026</span> (team result). Researcher at CENTeR, United International University.</p>
+            <div class="hero-links">
+              <a class="pill" href="https://github.com/SabbirLab" target="_blank" rel="noopener noreferrer">GitHub<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="pill" href="https://www.linkedin.com/in/sabbirahmed360/" target="_blank" rel="noopener noreferrer">LinkedIn<svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a class="pill" href="#cv">CV</a>
+              <a class="pill" href="mailto:sahmedeee7@gmail.com">Email</a>
+            </div>
+          </div>
+          <figure class="hero-portrait">
+            <img src="assets/portrait.jpg" alt="Portrait of Sabbir Ahmed" width="520" height="520" decoding="async" onerror="this.closest('.hero').classList.remove('has-portrait');this.closest('figure').remove()">
+          </figure>
         </div>
       </div>
       <button class="hero-ctrl hero-skip" type="button" hidden>Skip intro</button>
