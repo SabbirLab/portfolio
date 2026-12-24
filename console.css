@@ -38,3 +38,11 @@ footer.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .utility h3{font-family:Jakarta,sans-serif}
 @media(max-width:390px){.utility h3{font-size:16px}#command label{font-size:11px}}
 [data-theme=light]{--panel:#fff}.foot .direct a:after{display:none}
+body, input, textarea, select {font-family:Manrope,system-ui,sans-serif}
+h1,h2,h3,h4,.logo,.bar,.primary,.outline,.discipline,.filters button,summary {font-family:Jakarta,Manrope,sans-serif}
+p {line-height:1.7}
+#terminal,#line,#output,#command {font-family:JetBrains,monospace}
+#admin a:last-child {display:block;text-align:center;margin-top:6px}
+#admin #github-admin {display:flex}
+[data-theme=light] #admin #github-admin{color:white}
+@media(max-width:760px){#message input,#message textarea,#search{font-size:16px}}

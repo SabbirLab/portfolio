@@ -18,7 +18,7 @@ select('#message').onsubmit = e=>{
   e.preventDefault();
   const data=new FormData(e.currentTarget);
   const body=data.get('message')+'\n\n'+data.get('sender')+'\n'+data.get('email');
-  location.href='mailto:sahmedeee7@gmail.com?subject=Portfolio%20inquiry&body='+encodeURIComponent(body);
+  location.href=select('.direct a').getAttribute('href')+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(body);
 };
 
 const motionControl = select('#motion');

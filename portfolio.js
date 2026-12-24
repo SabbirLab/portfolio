@@ -1,4 +1,17 @@
 "use strict";
+const savedContent = JSON.parse(document.getElementById('portfolio-data').textContent);
+if (savedContent.certificates) window.CERTIFICATES = savedContent.certificates;
+function uploadedPDF(data) {
+  const bytes=Uint8Array.from(atob(data.split(',')[1]),c=>c.charCodeAt(0));
+  return URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+}
+if (savedContent.cv) {
+  const cvURL = uploadedPDF(savedContent.cv);
+  document.querySelectorAll('a[href="assets/sahmed_CV.pdf"]').forEach(a=>{
+    a.href=cvURL;
+    if(a.hasAttribute('download')) a.download='CV.pdf';
+  });
+}
 const select = (selector) => document.querySelector(selector);
 const nav = select("#nav"),
   menu = select("#menu"),
@@ -99,6 +112,10 @@ filters(
 );
 const dialog = select("dialog");
 function preview(path, title) {
+  if(path.startsWith('data:application/pdf;base64,')) {
+    window.open(uploadedPDF(path),'_blank','noopener');
+    return;
+  }
   if (!dialog.showModal || /\.pdf$/i.test(path)) {
     window.open(path, "_blank", "noopener");
     return;
@@ -129,13 +146,13 @@ function credential(entry) {
     element("p", entry.issuer),
   );
   card.append(description);
-  if (entry.file && !/[\\/]/.test(entry.file)) {
+  if (entry.upload || entry.file && !/[\\/]/.test(entry.file)) {
     const button = element("button", "Preview");
     button.className = "outline";
     button.setAttribute("aria-label", "Preview " + entry.title);
     button.onclick = () =>
       preview(
-        "assets/certificates/" + encodeURIComponent(entry.file),
+        entry.upload || "assets/certificates/" + encodeURIComponent(entry.file),
         entry.title,
       );
     card.append(button);
@@ -149,6 +166,7 @@ function credential(entry) {
   }
   return card;
 }
+if (savedContent.certificates?.length === 0) select('#credentials').textContent='No certificates listed.';
 if (window.CERTIFICATES?.length) {
   const cards = window.CERTIFICATES.map(credential);
   select("#credentials").replaceChildren(...cards);

@@ -2,9 +2,6 @@
   const $ = selector => document.querySelector(selector);
   const term = $('#terminal'), input = $('#line'), output = $('#output');
   $('#year').textContent = new Date().getFullYear();
-  $('#destination').onchange = event => {
-    $('#github-admin').href = 'https://github.com/SabbirLab/portfolio/' + event.target.value;
-  };
   function openPanel(id) {
     document.getElementById(id).showModal();
     if (id === 'terminal') input.focus();

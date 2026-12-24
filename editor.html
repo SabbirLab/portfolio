@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portfolio editor · SabbirLab</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800;font-display:swap}
+@font-face{font-family:Jakarta;src:url(plus-jakarta-sans.woff2);font-weight:200 800}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0,#14213c,transparent 55%) fixed,#090c12;color:#eef3ff;font:15px/1.6 Manrope,sans-serif;color-scheme:dark}
+header,main{width:min(92%,1040px);margin:auto}header,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:26px 0}
+h1,h2,h3,summary{font-family:Jakarta,Manrope,sans-serif}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.04em}h2{margin-bottom:15px}a{color:#99bfff}small,p,#status{color:#afbdd4}small{font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}button,.btn{font:600 14px Jakarta,sans-serif;padding:12px 16px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff09;color:inherit;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover,button[aria-pressed=true]{background:#21385f;border-color:#699bf7}.primary{background:#bcd5ff;color:#0a1b33}.primary:hover{background:#e4f0ff}
+article,dialog{border-radius:22px;border:1px solid #ffffff1c;background:#101622;padding:clamp(15px,3vw,32px)}
+article{min-height:330px}label{display:block;font-size:14px;margin:15px 0 5px;font-weight:600}
+input,textarea{display:block;margin:6px 0 0;width:100%;padding:12px;background:#090e17;border:1px solid #2c3951;color:white;font:16px/1.5 Manrope,system-ui;border-radius:10px}
+input[type=file]{font-size:13px}textarea{resize:vertical;min-height:110px}img{width:100px;height:100px;object-fit:contain;border-radius:12px;margin-top:12px}
+details{background:#ffffff04;border:1px solid #ffffff14;border-radius:12px;margin:12px 0;padding:14px}summary{cursor:pointer;font-weight:650}.remove{color:#ffb8ac;margin-top:14px}
+footer{margin:18px 0 60px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}#status{flex:1;min-width:190px}dialog{width:min(94%,600px);color:inherit}dialog::backdrop{background:#000b;backdrop-filter:blur(7px)}#preview{width:97%;max-width:none;height:95dvh;max-height:none;padding:10px}iframe{width:100%;height:calc(100% - 56px);border:none;border-radius:14px;background:#0b0c10}#preview .actions{justify-content:space-between;margin-bottom:8px}li{margin:10px 0}button:disabled{opacity:.5}#error{color:#ffb4aa}
+@media(max-width:570px){button,.btn{padding:11px;font-size:13px}nav{gap:5px}details{padding:10px}}
+</style></head>
+<body><header><a href="./">← Portfolio</a><div class="actions"><button id="show">Preview</button><button id="publish" class="primary">Publish changes</button></div></header>
+<main><h1>Portfolio editor</h1><p>Drafts stay in this browser. GitHub controls who can publish.</p>
+<nav aria-label="Editor sections"></nav>
+<article id="fields">Loading portfolio…</article>
+<p id="error" role="alert"></p>
+<footer><span id="status" role="status">Loading…</span><button id="save">Save draft</button><button id="reset">Discard draft</button></footer>
+</main>
+<dialog id="preview"><div class="actions"><strong>Draft preview</strong><button id="back">Back to editor</button></div><iframe title="Portfolio preview" sandbox="allow-scripts allow-popups allow-downloads"></iframe></dialog>
+<dialog id="steps"><h2>Publish through GitHub</h2>
+<p id="size"></p>
+<ol><li>Download the updated page. Keep its name exactly <strong>index.html</strong>. It includes your new uploads.</li><li>Open GitHub and sign in with an account that can write to SabbirLab/portfolio.</li><li>Choose the downloaded file, check the destination is <strong>main</strong> and click <strong>Commit changes</strong>. All published files and their history are public.</li></ol>
+<div class="actions"><a class="btn primary" id="export" download="index.html">Download index.html</a><a class="btn" href="https://github.com/SabbirLab/portfolio/upload/main" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a><button id="done">Close</button></div></dialog>
+<script src="certificates.js"></script><script src="editor.js?v=1"></script></body></html>
