@@ -7,7 +7,7 @@
     <title>Sabbir Ahmed | Embedded Systems & Robotics</title>
     <meta
       name="description"
-      content="Explore Sabbir Ahmed’s robotics, wireless networking and electrical engineering projects at United International University, Bangladesh."
+      content="Explore Sabbir Ahmed’s robotics and networking projects and his interests in analog and mixed-signal VLSI design and AI-driven power systems."
     />
     <meta property="og:title" content="Sabbir Ahmed | Engineering portfolio" />
     <meta
@@ -24,7 +24,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310110f'/%3E%3Cpath d='M3 21h9l4-12 7 22 5-14 3 4h6' stroke='%2380ffe0' stroke-width='3' fill='none'/%3E%3C/svg%3E"
     />
 
-    <link rel="stylesheet" href="portfolio.css?v=glass1" />
+    <link rel="stylesheet" href="portfolio.css?v=profile2" />
     <script>
       try {
         if (localStorage.getItem("sa-theme") === "light")
@@ -32,61 +32,35 @@
       } catch {}
     </script>
     <script defer src="certificates.js"></script>
-    <script defer src="portfolio.js"></script>
-    <script defer src="signal-hero.js"></script>
+    <script defer src="portfolio.js?v=profile2"></script>
+    <script defer src="profile.js"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
     <header class="bar">
       <div class="wrap row">
-        <a class="logo" href="#home" aria-label="Sabbir Ahmed home"
-          ><svg viewBox="0 0 46 30" width="43" height="30" aria-hidden="true">
-            <path
-              d="M1 16h9l5-12 8 22 7-19 5 9h10"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="3"
-              stroke-linejoin="round"
-            /></svg
-          >Sabbir Ahmed</a
-        >
+        <a class="logo" href="#home"><i></i>Sabbir</a>
         <nav id="nav" aria-label="Main">
-          <a href="#work">Projects</a><a href="#research">Research</a
-          ><a href="#experience">Experience</a><a href="#education">Education</a
-          ><a href="#certificates">Certificates</a>
-          <a class="mobile-contact" href="#contact">Contact</a>
+          <a href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
         </nav>
+        <button id="find" aria-label="Search projects">⌕ <kbd>Ctrl K</kbd></button>
         <button id="theme" aria-label="Switch to light theme" hidden>☼</button
-        ><a class="outline" href="#contact">Contact</a>
+        >
         <button id="menu" aria-controls="nav" aria-expanded="false" hidden>
           Menu
         </button>
       </div>
     </header>
     <main id="main">
-      <section id="home" data-signal-hero>
-        <canvas class="hero-canvas" aria-hidden="true"></canvas>
-        <div class="wrap hero">
-          <div class="copy">
-            <small class="status">Open to research collaborations</small>
-            <h1 class="hero-name"><span>Sabbir</span> <span>Ahmed</span></h1>
-            <h2>Embedded systems &amp; robotics</h2>
-            <p>
-              I study Electrical and Electronic Engineering at United
-              International University. I worked on rover electronics and now
-              explore how wireless devices communicate.
-            </p>
-            <div class="actions">
-              <a class="primary" href="#work">Explore projects</a
-              ><a
-                class="outline"
-                href="assets/sahmed_CV.pdf"
-                target="_blank"
-                rel="noopener"
-                >View CV</a
-              >
-            </div>
-            <div class="social quick" role="group" aria-label="Social profiles">
+      <section id="home">
+ <div class="hero wrap">
+  <div class="copy">
+   <small class="status">Open to research collaborations</small>
+   <h1>Building robots and<br><span>wireless networks</span></h1>
+   <p>Hello, I’m <strong>Sabbir Ahmed</strong>, an Electrical and Electronic Engineering student at United International University. I’ve worked on rover electronics and now study wireless networks. I’m also interested in analog and mixed-signal VLSI design and AI-driven power systems.</p>
+   <div class="tags"><span>Embedded systems</span><span>Robotics</span><span>Wireless networks</span></div>
+   <div class="actions"><a class="primary" href="#work">Explore work</a><a class="outline" href="assets/sahmed_CV.pdf" target="_blank" rel="noopener">View CV</a></div>
+   <div class="social quick" role="group" aria-label="Social profiles">
               <a
                 href="https://www.linkedin.com/in/sabbirahmed360/"
                 target="_blank"
@@ -169,48 +143,31 @@
                   /></svg
               ></a>
             </div>
-          </div>
-          <div class="instrument">
-            <div class="dial">
-              <figure class="hero-portrait">
-                <img
-                  src="assets/portrait.jpg"
-                  width="1291"
-                  height="1495"
-                  fetchpriority="high"
-                  alt="Sabbir Ahmed"
-                />
-              </figure>
-            </div>
-            <div class="caption">
-              <span>UIU / Bangladesh</span
-              ><button class="hero-replay" type="button" hidden>
-                Play signal intro</button
-              ><button class="hero-skip" type="button" hidden>
-                Skip intro
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="strip">
-        <div class="wrap stats">
-          <a href="#experience"
-            ><strong>03<sup>rd</sup></strong
-            ><span>Team overall<br />ARC 2025</span></a
-          ><a href="#experience"
-            ><strong>06<sup>th</sup></strong
-            ><span>Team worldwide<br />URC 2025</span></a
-          ><a href="#work"
-            ><strong>08</strong><span>Engineering<br />projects</span></a
-          >
-        </div>
-      </div>
-      <section id="work" class="wrap block">
+          
+  </div>
+  <aside class="profile">
+   <img src="assets/portrait.jpg" alt="Sabbir Ahmed" fetchpriority="high">
+   <div class="row"><div><h2>Sabbir Ahmed</h2><p>EEE student at UIU</p></div><a href="#contact" class="status">Open</a></div>
+   <a class="note" href="#research">Researching wireless sensor networks ↗</a>
+   <div class="numbers"><a href="#experience"><b>3rd</b>ARC 2025</a><a href="#experience"><b>6th</b>URC 2025</a><a href="#work"><b>8</b>Projects</a></div>
+   <div class="tags"><span>ESP32</span><span>AutoCAD</span><span>CupCarbon</span></div>
+  </aside>
+ </div>
+</section>
+<section id="about" class="wrap block">
+ <header class="heading"><h2>Core capabilities</h2><p>My work spans rover hardware, wireless communication and electrical design.</p></header>
+ <div class="cap">
+ <a href="#experience"><i>⌁</i><h3>Embedded systems</h3><p>I prototype ESP32 circuits and troubleshoot connections between rover subsystems.</p><span>Team experience ↗</span></a>
+ <a href="#research"><i>◎</i><h3>Wireless networks</h3><p>I use CupCarbon to study how sensor placement affects network coverage.</p><span>Research ↗</span></a>
+ <a href="#education"><i>ϟ</i><h3>Electrical design</h3><p>My projects include a 100 VA transformer and residential wiring plans in AutoCAD.</p><span>Education and skills ↗</span></a>
+ </div>
+</section>
+<section id="work" class="wrap block">
         <header class="heading">
           <small>01 / Portfolio</small>
-          <h2>Selected projects</h2>
+          <h2>Project portfolio</h2><p>Search by project name, technology or topic.</p>
         </header>
+        <input type="search" id="search" placeholder="Search projects…" aria-label="Search projects">
         <div
           class="filters"
           id="filters"
@@ -568,6 +525,8 @@
               how the placement of sensor nodes affects connectivity.
             </p>
             <a href="assets/project-iot.jpg">Open simulation image</a>
+            <h3 style="margin-top:24px">Research interests</h3>
+            <p>I’m interested in two other areas of electrical engineering — analog and mixed-signal VLSI design and AI-driven power systems.</p>
           </div>
           <figure>
             <img
@@ -739,13 +698,9 @@
       </section>
       <section class="band" id="contact">
         <div class="wrap block">
-          <small>06 / Contact</small>
-          <h2>Let’s work together.</h2>
-          <p>
-            For research collaborations, engineering projects or internships,
-            email me directly.
-          </p>
-          <div class="actions">
+          <header class="heading"><h2>Get in touch</h2><p>Have a research question, project idea or internship opportunity?</p></header>
+<div class="contact-grid"><div>
+<div class="actions">
             <a class="primary" href="mailto:sahmedeee7@gmail.com"
               ><svg
                 aria-hidden="true"
@@ -762,101 +717,97 @@
             ><a href="assets/sahmed_CV.pdf" download>Download CV</a>
           </div>
           <span id="feedback" role="status"></span>
-          <div class="social full" role="group" aria-label="Social profiles">
-            <a
-              href="https://www.linkedin.com/in/sabbirahmed360/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 448 512"
-                width="20"
-                height="20"
-                fill="currentColor"
-              >
-                <path
-                  d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"
-                /></svg
-              >LinkedIn</a
-            ><a
-              href="https://github.com/SabbirLab"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 512 512"
-                width="20"
-                height="20"
-                fill="currentColor"
-              >
-                <path
-                  d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
-                /></svg
-              >GitHub</a
-            ><a
-              href="https://www.instagram.com/yes_sabbir/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              title="Instagram"
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 448 512"
-                width="20"
-                height="20"
-                fill="currentColor"
-              >
-                <path
-                  d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
-                /></svg
-              >Instagram</a
-            ><a
-              href="https://x.com/yes_sabbir"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="X"
-              title="X"
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 448 512"
-                width="20"
-                height="20"
-                fill="currentColor"
-              >
-                <path
-                  d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"
-                /></svg
-              >X</a
-            ><a
-              href="https://www.facebook.com/s.ahmed/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Facebook"
-              title="Facebook"
-              ><svg
-                aria-hidden="true"
-                viewBox="0 0 320 512"
-                width="20"
-                height="20"
-                fill="currentColor"
-              >
-                <path
-                  d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"
-                /></svg
-              >Facebook</a
-            >
+</div>
+<form id="message"><input required name="sender" placeholder="Your name" aria-label="Your name"><input required type="email" name="email" placeholder="Your email" aria-label="Your email"><textarea required rows="4" name="message" aria-label="Your message" placeholder="Your message"></textarea><button class="primary">Open in email app ↗</button></form>
+</div></div></section></main>
+<footer class="wrap"><div class="foot"><div><h3>Sabbir Ahmed</h3><p>Embedded systems and robotics at UIU.</p><div class="social quick" role="group" aria-label="Social profiles">
+              <a
+                href="https://www.linkedin.com/in/sabbirahmed360/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 448 512"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"
+                  /></svg></a
+              ><a
+                href="https://github.com/SabbirLab"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                title="GitHub"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 512 512"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                  /></svg></a
+              ><a
+                href="https://www.instagram.com/yes_sabbir/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                title="Instagram"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 448 512"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"
+                  /></svg></a
+              ><a
+                href="https://x.com/yes_sabbir"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="X"
+                title="X"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 448 512"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"
+                  /></svg></a
+              ><a
+                href="https://www.facebook.com/s.ahmed/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                title="Facebook"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 320 512"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"
+                  /></svg
+              ></a>
+            </div>
           </div>
-        </div>
-      </section>
-    </main>
-    <footer class="wrap row">
-      <span>© Sabbir Ahmed</span><a href="#home">Back to top</a>
-    </footer>
-    <dialog aria-labelledby="preview-title">
+<div><h3>Navigation</h3><a href="#home">Home</a><a href="#work">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a></div>
+<div><h3>Direct contact</h3><a href="mailto:sahmedeee7@gmail.com">sahmedeee7@gmail.com</a><p>Dhaka, Bangladesh</p></div></div>
+<div class="row"><span>© Sabbir Ahmed</span><time id="clock"></time></div></footer>
+<dialog aria-labelledby="preview-title">
       <div class="row">
         <h3 id="preview-title"></h3>
         <form method="dialog"><button class="outline">Close ×</button></form>

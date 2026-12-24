@@ -64,9 +64,13 @@ function filters(toolbar, items, label) {
   const result = element("output");
   result.setAttribute("aria-live", "polite");
   function filter(category) {
+    const search = label === 'projects' && select('#search');
+    if (search) search.oninput = () => filter(category);
+    const query = search ? search.value.trim().toLowerCase() : '';
     let count = 0;
     for (const item of items) {
-      item.hidden = category !== "All" && item.dataset.category !== category;
+      item.hidden = (category !== "All" && item.dataset.category !== category) ||
+        !item.textContent.toLowerCase().includes(query);
       if (!item.hidden) count++;
     }
     toolbar
