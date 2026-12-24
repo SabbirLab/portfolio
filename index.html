@@ -33,7 +33,7 @@
     </script>
     <script defer src="certificates.js"></script>
     <script defer src="portfolio.js?v=eee3"></script>
-    <script defer src="profile.js?v=eee3"></script>
+    <script defer src="profile.js?v=projects4"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -64,7 +64,7 @@
    <small class="status">Open to research collaborations</small>
    <h1>Sabbir Ahmed</h1>
    <p class="discipline">Electrical &amp; Electronic Engineering</p>
-   <p>I study power systems and VLSI design as an undergraduate at United International University. I’ve helped design power distribution for a six-storey building and tested electronics for the UIU Mars Rover Team.</p>
+   <p>I study power systems and VLSI design as an undergraduate at United International University. I helped design power distribution for a <a href="#building" style="color:var(--accent)">six-storey building</a> and tested electronics for the <a href="#rover" style="color:var(--accent)">UIU Mars Rover Team</a>.</p>
    <div class="tags"><a href="#research">Power systems</a><a href="#research">VLSI</a><a href="#research">Renewable energy</a><a href="#research">Embedded systems</a></div>
    <div class="actions"><a class="primary" href="#work">View projects</a><a class="outline" href="assets/sahmed_CV.pdf" target="_blank" rel="noopener">View CV</a></div>
    <div class="social quick" role="group" aria-label="Social profiles">
@@ -179,8 +179,8 @@
  <header class="heading"><h2>Technical expertise</h2></header>
  <div class="cap">
  <a href="#research"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></i><h3>VLSI design</h3><p>I use Cadence for circuit design. My main interests are analog circuits and mixed-signal interfaces.</p><span>Research interests ↗</span></a>
- <a href="#work"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg></i><h3>MATLAB</h3><p>I use MATLAB to analyze measurements, compare voice signals and visualize frequency spectra.</p><span>Explore projects ↗</span></a>
- <a href="#experience"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9h4v6H7zM15 9h2m-2 3h2m-2 3h2M7 2v3m5-3v3m5-3v3M7 19v3m5-3v3m5-3v3"/></svg></i><h3>Arduino &amp; embedded systems</h3><p>I use Arduino and ESP32 boards to interface with sensors, drive motors and test hardware.</p><span>Team experience ↗</span></a>
+ <a href="#voice-access"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg></i><h3>MATLAB</h3><p>I built a MATLAB interface that records speech and displays the frequency spectra of the input and its closest match.</p><span>View voice access system ↗</span></a>
+ <a href="#rover"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9h4v6H7zM15 9h2m-2 3h2m-2 3h2M7 2v3m5-3v3m5-3v3M7 19v3m5-3v3m5-3v3"/></svg></i><h3>Arduino &amp; embedded systems</h3><p>I use Arduino and ESP32 boards to interface with sensors, drive motors and test hardware.</p><span>View rover electronics ↗</span></a>
  </div>
 </section>
 <section id="work" class="wrap block">
@@ -197,7 +197,7 @@
           hidden
         ></div>
         <div class="projects">
-          <article class="project" data-category="Power">
+          <article id="building" tabindex="-1" class="project" data-category="Power">
             <div class="media" style="--preview:url('assets/autocad.jpg')">
               <img
                 loading="lazy"
@@ -209,20 +209,17 @@
               <small>AutoCAD · Electrical drafting</small>
               <h3>Residential electrical design</h3>
               <p>
-                We planned lighting and power distribution for a six-storey residential building.
+                Our seven-person team designed lighting and power distribution for a six-storey residential building.
               </p>
               <details>
                 <summary>Engineering notes</summary>
                 <h4>Planning</h4>
                 <p>
-                  The design connects lighting calculations and room loads to
-                  conduit routes and switchboard locations.
+                  For UIU’s Electrical Wire &amp; Drafting course, we calculated room loads, selected lighting layouts and mapped conduit routes and switchboard locations in AutoCAD.
                 </p>
                 <h4>Deliverables</h4>
                 <p>
-                  AutoCAD layouts show the proposed wiring routes. Load
-                  calculations are grouped by sub-distribution board and main
-                  distribution board for review. We also prepared a single-line diagram and planned earthing and lightning protection.
+                  We grouped loads by sub-distribution board and main distribution board, then prepared a single-line diagram. Our drawings also covered earthing, lightning protection and fire detection.
                 </p>
               </details>
               <a
@@ -289,7 +286,7 @@
               >
             </div>
           </article>
-          <article class="project" data-category="Robotics">
+          <article id="rover" tabindex="-1" class="project" data-category="Robotics">
             <div class="media badge" style="--preview:url('assets/umrt-logo.webp')">
               <img
                 loading="lazy"
@@ -323,33 +320,29 @@
               >
             </div>
           </article>
-          <article class="project" data-category="Signals">
+          <article id="voice-access" tabindex="-1" class="project" data-category="Signals">
             <div class="media" style="--preview:url('assets/project-voice.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-voice.jpg"
-                alt="Voice verification"
+                alt="MATLAB voice access system"
               /><span>04</span>
             </div>
             <div class="info">
               <small>MATLAB · DSP</small>
-              <h3>Voice verification</h3>
+              <h3>MATLAB voice access system</h3>
               <p>
-                My MATLAB app compares voice samples using frequency analysis and cross-correlation.
+                The app compares live speech with stored samples and displays both spectra and a match decision.
               </p>
               <details>
                 <summary>Engineering notes</summary>
                 <h4>Signal processing</h4>
                 <p>
-                  The app normalizes the recording, extracts frequency features
-                  with a fast Fourier transform and displays the spectrum
-                  alongside the match decision.
+                  The MATLAB interface records speech from a microphone and normalizes the signal. A fast Fourier transform (FFT) reveals the frequencies in the recording.
                 </p>
                 <h4>Interpreting a match</h4>
                 <p>
-                  Normalized cross-correlation gives a similarity score against
-                  each enrolled sample. This is a classroom prototype. Noise,
-                  microphones and recording conditions can affect the score.
+                  The app uses normalized cross-correlation to score the recording against three reference clips. It plots the input and closest match side by side. This classroom prototype is sensitive to background noise and microphone differences.
                 </p>
               </details>
               <a
@@ -669,6 +662,7 @@
               <span>MATLAB</span><span>Cadence</span><span>Arduino</span><span>VLSI</span>
               <span>ESP32</span><span>AutoCAD</span><span>Analog electronics</span>
               <span>Signal processing</span><span>Embedded systems</span>
+              <span>Load calculations</span><span>Single-line diagrams</span>
             </div>
           </div>
         </div>
