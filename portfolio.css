@@ -1124,3 +1124,25 @@ time{font:12px var(--mono)}
 @media(max-width:900px){.copy .tags a{font-size:10px}.expertise span{font-size:10px}}
 @media(max-width:760px){.interests{grid-template-columns:1fr}.copy .tags{display:grid;grid-template-columns:auto auto}.expertise span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.profile :is(rect,use){animation:none}#motion{display:none}.pulse use{display:none}}
+
+/* Keep incomplete rows centered and align project actions within each row. */
+.projects{display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:20px}
+.project{position:relative;flex:0 0 calc((100% - 40px)/3);min-width:0;display:flex;flex-direction:column}
+.project .info{flex:1;display:flex;flex-direction:column;align-items:stretch;padding:20px;overflow-wrap:anywhere}
+.project .info>p{margin-bottom:20px}
+.project details{margin-top:auto}
+.project .info>a{min-height:48px;align-self:flex-start;max-width:calc(100% - 48px);font-size:13px}
+.project .media{position:relative;isolation:auto;background:var(--panel);height:clamp(188px,17vw,226px);overflow:hidden;flex-shrink:0}
+.project .media:before{content:"";display:block;width:100%;height:100%;background:var(--preview) center/cover;filter:blur(16px) brightness(.52);transform:scale(1.2)}
+.project .media img{position:relative;top:-100%;height:100%;object-fit:contain;background:transparent}
+.project .media.badge img{background:#15151b}
+.project .media span{top:12px;left:12px;padding:5px 8px;font-size:11px}
+.project .zoom{bottom:22px;right:18px;background:var(--fill);border:1px solid var(--line);color:var(--accent);box-shadow:none}
+.project .zoom:hover{border-color:var(--accent)}
+@media(max-width:1090px){.project{flex-basis:calc((100% - 20px)/2)}.project .media{height:clamp(200px,25vw,260px)}}
+@media(max-width:760px){.project{flex-basis:100%;max-width:510px}.project .media{height:clamp(174px,55vw,295px)}}
+.project .info small span{margin-right:8px;color:var(--muted);letter-spacing:0}
+.project .info small span::after{content:" /"}
+.project .info>p{min-height:4.95em}
+.project .zoom{font-family:system-ui,sans-serif}
+.project .media span{display:none}

@@ -24,7 +24,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310110f'/%3E%3Cpath d='M3 21h9l4-12 7 22 5-14 3 4h6' stroke='%2380ffe0' stroke-width='3' fill='none'/%3E%3C/svg%3E"
     />
 
-    <link rel="stylesheet" href="portfolio.css?v=focus1" />
+    <link rel="stylesheet" href="portfolio.css?v=grid2" />
     <script>
       try {
         if (localStorage.getItem("sa-theme") === "light")
@@ -191,7 +191,7 @@
         ></div>
         <div class="projects">
           <article class="project" data-category="Power">
-            <div class="media">
+            <div class="media" style="--preview:url('assets/autocad.jpg')">
               <img
                 loading="lazy"
                 src="assets/autocad.jpg"
@@ -202,7 +202,7 @@
               <small>AutoCAD · Electrical drafting</small>
               <h3>Residential electrical design</h3>
               <p>
-                Our team planned power distribution for a six-storey residential building, from lighting loads to the main distribution board.
+                We planned lighting and power distribution for a six-storey residential building.
               </p>
               <details>
                 <summary>Engineering notes</summary>
@@ -237,7 +237,7 @@
             </div>
           </article>
           <article class="project" data-category="Power">
-            <div class="media">
+            <div class="media" style="--preview:url('assets/project-transformer.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-transformer.jpg"
@@ -284,7 +284,7 @@
             </div>
           </article>
           <article class="project" data-category="Robotics">
-            <div class="media badge">
+            <div class="media badge" style="--preview:url('assets/umrt-logo.webp')">
               <img
                 loading="lazy"
                 src="assets/umrt-logo.webp"
@@ -319,7 +319,7 @@
             </div>
           </article>
           <article class="project" data-category="Signals">
-            <div class="media">
+            <div class="media" style="--preview:url('assets/project-voice.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-voice.jpg"
@@ -367,7 +367,7 @@
             </div>
           </article>
           <article class="project" data-category="Robotics">
-            <div class="media">
+            <div class="media" style="--preview:url('assets/project-bus.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-bus.jpg"
@@ -414,7 +414,7 @@
             </div>
           </article>
           <article class="project" data-category="Robotics">
-            <div class="media">
+            <div class="media" style="--preview:url('assets/project-builds.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-builds.jpg"
@@ -461,7 +461,7 @@
             </div>
           </article>
           <article class="project" data-category="Networks">
-            <div class="media">
+            <div class="media" style="--preview:url('assets/project-wifi.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-wifi.jpg"
@@ -490,10 +490,11 @@
                   so a new measurement near the boundary is a useful check.
                 </p>
               </details>
+              <a href="assets/project-wifi.jpg" target="_blank" rel="noopener">View coverage map</a>
             </div>
           </article>
           <article class="project" data-category="Networks">
-            <div class="media">
+            <div class="media" style="--preview:url('assets/project-iot.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-iot.jpg"
@@ -521,6 +522,7 @@
                   observe wireless behaviour in a physical environment.
                 </p>
               </details>
+              <a href="assets/project-iot.jpg" target="_blank" rel="noopener">View simulation</a>
             </div>
           </article>
         </div>

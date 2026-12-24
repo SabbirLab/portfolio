@@ -110,11 +110,13 @@ function preview(path, title) {
   dialog.showModal();
 }
 document.querySelectorAll(".media img").forEach((image) => {
-  const zoom = element("button", "+");
+  const zoom = element("button", "⤢");
   zoom.className = "zoom";
   zoom.setAttribute("aria-label", "Enlarge " + image.alt);
   zoom.onclick = () => preview(image.getAttribute("src"), image.alt);
-  image.parentElement.append(zoom);
+  const card = image.closest(".project");
+  card.append(zoom);
+  card.querySelector(".info small").prepend(image.nextElementSibling);
 });
 function credential(entry) {
   const card = element("article");
