@@ -4,15 +4,15 @@
     <!-- Social icons by Font Awesome Free (https://fontawesome.com), CC BY 4.0. See fontawesome-LICENSE.txt. -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sabbir Ahmed | Embedded Systems & Robotics</title>
+    <title>Sabbir Ahmed | Power Systems & VLSI</title>
     <meta
       name="description"
-      content="Explore Sabbir Ahmed’s robotics and networking projects and his interests in analog and mixed-signal VLSI design and AI-driven power systems."
+      content="Explore Sabbir Ahmed’s electrical engineering projects and research interests in power systems, VLSI, renewable energy and embedded systems."
     />
     <meta property="og:title" content="Sabbir Ahmed | Engineering portfolio" />
     <meta
       property="og:description"
-      content="Rover electronics, wireless sensor networks and hands-on engineering at UIU."
+      content="Power systems, analog and mixed-signal VLSI, renewable energy and embedded systems at UIU."
     />
     <meta
       property="og:image"
@@ -24,7 +24,7 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310110f'/%3E%3Cpath d='M3 21h9l4-12 7 22 5-14 3 4h6' stroke='%2380ffe0' stroke-width='3' fill='none'/%3E%3C/svg%3E"
     />
 
-    <link rel="stylesheet" href="portfolio.css?v=profile2" />
+    <link rel="stylesheet" href="portfolio.css?v=focus1" />
     <script>
       try {
         if (localStorage.getItem("sa-theme") === "light")
@@ -32,8 +32,8 @@
       } catch {}
     </script>
     <script defer src="certificates.js"></script>
-    <script defer src="portfolio.js?v=profile2"></script>
-    <script defer src="profile.js"></script>
+    <script defer src="portfolio.js?v=focus1"></script>
+    <script defer src="profile.js?v=focus1"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -41,7 +41,7 @@
       <div class="wrap row">
         <a class="logo" href="#home"><i></i>Sabbir</a>
         <nav id="nav" aria-label="Main">
-          <a href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+          <a href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#research">Research</a><a href="#contact">Contact</a>
         </nav>
         <button id="find" aria-label="Search projects">⌕ <kbd>Ctrl K</kbd></button>
         <button id="theme" aria-label="Switch to light theme" hidden>☼</button
@@ -56,9 +56,9 @@
  <div class="hero wrap">
   <div class="copy">
    <small class="status">Open to research collaborations</small>
-   <h1>Building robots and<br><span>wireless networks</span></h1>
-   <p>Hello, I’m <strong>Sabbir Ahmed</strong>, an Electrical and Electronic Engineering student at United International University. I’ve worked on rover electronics and now study wireless networks. I’m also interested in analog and mixed-signal VLSI design and AI-driven power systems.</p>
-   <div class="tags"><span>Embedded systems</span><span>Robotics</span><span>Wireless networks</span></div>
+   <h1>Power systems &amp;<br><span>VLSI design</span></h1>
+   <p>I’m <strong>Sabbir Ahmed</strong>, an Electrical and Electronic Engineering student at United International University. I work with MATLAB, Cadence and Arduino. My projects range from designing a building’s power distribution system to integrating electronics for the UIU Mars Rover Team.</p>
+   <div class="tags"><a href="#research">Power systems</a><a href="#research">VLSI</a><a href="#research">Renewable energy</a><a href="#research">Embedded systems</a></div>
    <div class="actions"><a class="primary" href="#work">Explore work</a><a class="outline" href="assets/sahmed_CV.pdf" target="_blank" rel="noopener">View CV</a></div>
    <div class="social quick" role="group" aria-label="Social profiles">
               <a
@@ -145,21 +145,35 @@
             </div>
           
   </div>
-  <aside class="profile">
+  <aside class="profile" aria-label="Sabbir Ahmed’s profile">
+   <svg class="rim" aria-hidden="true" width="100%" height="100%">
+    <rect x="1" y="1" rx="19" pathLength="100"/>
+    <rect x="1" y="1" rx="19" pathLength="100"/>
+   </svg>
+   <div class="portrait-frame">
    <img src="assets/portrait.jpg" alt="Sabbir Ahmed" fetchpriority="high">
+    <button hidden id="motion" aria-label="Pause card animation"><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg></button>
+   </div>
    <div class="row"><div><h2>Sabbir Ahmed</h2><p>EEE student at UIU</p></div><a href="#contact" class="status">Open</a></div>
-   <a class="note" href="#research">Researching wireless sensor networks ↗</a>
+   <a class="expertise" href="#about" aria-label="Explore core expertise">
+    <span>MATLAB</span><span>Cadence</span><span>Arduino</span><span>VLSI</span>
+   </a>
+   <svg class="pulse" viewBox="0 0 300 28" aria-hidden="true">
+    <path id="trace" d="M0 14H46l10 -9h22l10 9h21v-9h13v18h13v-9h16c8 -16 16 -16 24 0s16 16 24 0h22l9 -9h24l9 9h37"/>
+    <use href="#trace"/>
+    <circle cx="46" cy="14" r="2.5"/><circle cx="263" cy="14" r="2.5"/>
+   </svg>
    <div class="numbers"><a href="#experience"><b>3rd</b>ARC 2025</a><a href="#experience"><b>6th</b>URC 2025</a><a href="#work"><b>8</b>Projects</a></div>
-   <div class="tags"><span>ESP32</span><span>AutoCAD</span><span>CupCarbon</span></div>
+
   </aside>
  </div>
 </section>
 <section id="about" class="wrap block">
- <header class="heading"><h2>Core capabilities</h2><p>My work spans rover hardware, wireless communication and electrical design.</p></header>
+ <header class="heading"><h2>Core expertise</h2></header>
  <div class="cap">
- <a href="#experience"><i>⌁</i><h3>Embedded systems</h3><p>I prototype ESP32 circuits and troubleshoot connections between rover subsystems.</p><span>Team experience ↗</span></a>
- <a href="#research"><i>◎</i><h3>Wireless networks</h3><p>I use CupCarbon to study how sensor placement affects network coverage.</p><span>Research ↗</span></a>
- <a href="#education"><i>ϟ</i><h3>Electrical design</h3><p>My projects include a 100 VA transformer and residential wiring plans in AutoCAD.</p><span>Education and skills ↗</span></a>
+ <a href="#research"><i>▦</i><h3>VLSI design</h3><p>I use Cadence for circuit design, with a particular interest in analog and mixed-signal integrated circuits.</p><span>Research interests ↗</span></a>
+ <a href="#work"><i>∿</i><h3>MATLAB</h3><p>I use MATLAB to process signals and analyze measurements. My voice verification app compares a recording with stored voice samples.</p><span>Explore projects ↗</span></a>
+ <a href="#experience"><i>⌁</i><h3>Arduino &amp; embedded systems</h3><p>I work with Arduino and ESP32 boards. On the rover team, I tested hardware and traced faults between subsystems.</p><span>Team experience ↗</span></a>
  </div>
 </section>
 <section id="work" class="wrap block">
@@ -176,71 +190,50 @@
           hidden
         ></div>
         <div class="projects">
-          <article class="project" data-category="Robotics">
-            <div class="media badge">
-              <img
-                loading="lazy"
-                src="assets/umrt-logo.webp"
-                alt="UIU Mars Rover"
-              /><span>01</span>
-            </div>
-            <div class="info">
-              <small>ESP32 · Electronics</small>
-              <h3>UIU Mars Rover</h3>
-              <p>
-                I worked on electronics integration and communications for the
-                UIU Mars Rover Team.
-              </p>
-              <details>
-                <summary>Engineering notes</summary>
-                <h4>Electrical sub-team, 2024–2025</h4>
-                <p>
-                  I prototyped with ESP32 boards, tested hardware and helped
-                  troubleshoot connections between subsystems. I also documented
-                  the integration work for competition preparation.
-                </p>
-                <h4>Team results in 2025</h4>
-                <p>
-                  The team placed third at the Anatolian Rover Challenge and
-                  sixth at the University Rover Challenge. These placements
-                  reflect the work of the full team.
-                </p>
-              </details>
-              <a href="https://uiumarsrover.org/" target="_blank" rel="noopener"
-                >Team website</a
-              >
-            </div>
-          </article>
-          <article class="project" data-category="Networks">
+          <article class="project" data-category="Power">
             <div class="media">
               <img
                 loading="lazy"
-                src="assets/project-wifi.jpg"
-                alt="Wi-Fi coverage mapping"
-              /><span>02</span>
+                src="assets/autocad.jpg"
+                alt="Residential electrical design"
+              /><span>01</span>
             </div>
             <div class="info">
-              <small>ESP32 · MATLAB</small>
-              <h3>Wi-Fi coverage mapping</h3>
+              <small>AutoCAD · Electrical drafting</small>
+              <h3>Residential electrical design</h3>
               <p>
-                I mapped Wi-Fi signal strength to see where coverage drops
-                across a space.
+                Our team planned power distribution for a six-storey residential building, from lighting loads to the main distribution board.
               </p>
               <details>
                 <summary>Engineering notes</summary>
-                <h4>From measurements to a surface</h4>
+                <h4>Planning</h4>
                 <p>
-                  An ESP32 samples received signal strength (RSSI). MATLAB
-                  associates the readings with measurement positions and
-                  interpolates between those points to create a coverage map.
+                  The design connects lighting calculations and room loads to
+                  conduit routes and switchboard locations.
                 </p>
-                <h4>Reading the map</h4>
+                <h4>Deliverables</h4>
                 <p>
-                  A threshold contour estimates where the signal falls below a
-                  chosen level. Values between measurement points are estimates,
-                  so a new measurement near the boundary is a useful check.
+                  AutoCAD layouts show the proposed wiring routes. Load
+                  calculations are grouped by sub-distribution board and main
+                  distribution board for review. We also prepared a single-line diagram and planned earthing and lightning protection.
                 </p>
               </details>
+              <a
+                href="https://github.com/SabbirLab/multi-storey-building-electrical-design"
+                target="_blank"
+                rel="noopener"
+                ><svg
+                  aria-hidden="true"
+                  viewBox="0 0 512 512"
+                  width="20"
+                  height="20"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
+                  /></svg
+                >GitHub repository</a
+              >
             </div>
           </article>
           <article class="project" data-category="Power">
@@ -249,7 +242,7 @@
                 loading="lazy"
                 src="assets/project-transformer.jpg"
                 alt="100 VA transformer"
-              /><span>03</span>
+              /><span>02</span>
             </div>
             <div class="info">
               <small>220 V / 22 V · 50 Hz</small>
@@ -287,6 +280,41 @@
                     d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
                   /></svg
                 >GitHub repository</a
+              >
+            </div>
+          </article>
+          <article class="project" data-category="Robotics">
+            <div class="media badge">
+              <img
+                loading="lazy"
+                src="assets/umrt-logo.webp"
+                alt="UIU Mars Rover"
+              /><span>03</span>
+            </div>
+            <div class="info">
+              <small>ESP32 · Electronics</small>
+              <h3>UIU Mars Rover</h3>
+              <p>
+                I worked on electronics integration and communications for the
+                UIU Mars Rover Team.
+              </p>
+              <details>
+                <summary>Engineering notes</summary>
+                <h4>Electrical sub-team, 2024–2025</h4>
+                <p>
+                  I prototyped with ESP32 boards, tested hardware and helped
+                  troubleshoot connections between subsystems. I also documented
+                  the integration work for competition preparation.
+                </p>
+                <h4>Team results in 2025</h4>
+                <p>
+                  The team placed third at the Anatolian Rover Challenge and
+                  sixth at the University Rover Challenge. These placements
+                  reflect the work of the full team.
+                </p>
+              </details>
+              <a href="https://uiumarsrover.org/" target="_blank" rel="noopener"
+                >Team website</a
               >
             </div>
           </article>
@@ -385,91 +413,13 @@
               >
             </div>
           </article>
-          <article class="project" data-category="Networks">
-            <div class="media">
-              <img
-                loading="lazy"
-                src="assets/project-iot.jpg"
-                alt="Wireless sensor networks"
-              /><span>06</span>
-            </div>
-            <div class="info">
-              <small>CupCarbon · IoT</small>
-              <h3>Wireless sensor networks</h3>
-              <p>
-                I use CupCarbon to study how simulated sensor nodes communicate.
-              </p>
-              <details>
-                <summary>Engineering notes</summary>
-                <h4>Research context</h4>
-                <p>
-                  At CENTeR, I work with wireless sensor network scenarios in
-                  CupCarbon. Placing nodes on a map lets me explore their
-                  communication range and possible links.
-                </p>
-                <h4>From simulation to hardware</h4>
-                <p>
-                  A simulation shows how a network behaves under its model
-                  assumptions. ESP32 experiments provide a separate way to
-                  observe wireless behaviour in a physical environment.
-                </p>
-              </details>
-            </div>
-          </article>
-          <article class="project" data-category="Power">
-            <div class="media">
-              <img
-                loading="lazy"
-                src="assets/autocad.jpg"
-                alt="Residential electrical design"
-              /><span>07</span>
-            </div>
-            <div class="info">
-              <small>AutoCAD · Electrical drafting</small>
-              <h3>Residential electrical design</h3>
-              <p>
-                An electrical plan for a six-storey residential building, from
-                room lighting to distribution boards.
-              </p>
-              <details>
-                <summary>Engineering notes</summary>
-                <h4>Planning</h4>
-                <p>
-                  The design connects lighting calculations and room loads to
-                  conduit routes and switchboard locations.
-                </p>
-                <h4>Deliverables</h4>
-                <p>
-                  AutoCAD layouts show the proposed wiring routes. Load
-                  calculations are grouped by sub-distribution board and main
-                  distribution board for review.
-                </p>
-              </details>
-              <a
-                href="https://github.com/SabbirLab/multi-storey-building-electrical-design"
-                target="_blank"
-                rel="noopener"
-                ><svg
-                  aria-hidden="true"
-                  viewBox="0 0 512 512"
-                  width="20"
-                  height="20"
-                  fill="currentColor"
-                >
-                  <path
-                    d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"
-                  /></svg
-                >GitHub repository</a
-              >
-            </div>
-          </article>
           <article class="project" data-category="Robotics">
             <div class="media">
               <img
                 loading="lazy"
                 src="assets/project-builds.jpg"
                 alt="Joystick-controlled RC car"
-              /><span>08</span>
+              /><span>06</span>
             </div>
             <div class="info">
               <small>ESP32 · ESP-NOW</small>
@@ -510,32 +460,78 @@
               >
             </div>
           </article>
+          <article class="project" data-category="Networks">
+            <div class="media">
+              <img
+                loading="lazy"
+                src="assets/project-wifi.jpg"
+                alt="Wi-Fi coverage mapping"
+              /><span>07</span>
+            </div>
+            <div class="info">
+              <small>ESP32 · MATLAB</small>
+              <h3>Wi-Fi coverage mapping</h3>
+              <p>
+                I mapped Wi-Fi signal strength to see where coverage drops
+                across a space.
+              </p>
+              <details>
+                <summary>Engineering notes</summary>
+                <h4>From measurements to a surface</h4>
+                <p>
+                  An ESP32 samples received signal strength (RSSI). MATLAB
+                  associates the readings with measurement positions and
+                  interpolates between those points to create a coverage map.
+                </p>
+                <h4>Reading the map</h4>
+                <p>
+                  A threshold contour estimates where the signal falls below a
+                  chosen level. Values between measurement points are estimates,
+                  so a new measurement near the boundary is a useful check.
+                </p>
+              </details>
+            </div>
+          </article>
+          <article class="project" data-category="Networks">
+            <div class="media">
+              <img
+                loading="lazy"
+                src="assets/project-iot.jpg"
+                alt="Wireless sensor networks"
+              /><span>08</span>
+            </div>
+            <div class="info">
+              <small>CupCarbon · IoT</small>
+              <h3>Wireless sensor networks</h3>
+              <p>
+                I use CupCarbon to study how simulated sensor nodes communicate.
+              </p>
+              <details>
+                <summary>Engineering notes</summary>
+                <h4>Research context</h4>
+                <p>
+                  At CENTeR, I work with wireless sensor network scenarios in
+                  CupCarbon. Placing nodes on a map lets me explore their
+                  communication range and possible links.
+                </p>
+                <h4>From simulation to hardware</h4>
+                <p>
+                  A simulation shows how a network behaves under its model
+                  assumptions. ESP32 experiments provide a separate way to
+                  observe wireless behaviour in a physical environment.
+                </p>
+              </details>
+            </div>
+          </article>
         </div>
       </section>
-      <section class="band" id="research">
-        <div class="wrap block split">
-          <div>
-            <header class="heading">
-              <small>02 / Research</small>
-              <h2>Wireless sensor networks</h2>
-            </header>
-            <p>
-              At the Center for Emerging Networks and Technologies Research
-              (CENTeR), I lead the networking team. I use CupCarbon to explore
-              how the placement of sensor nodes affects connectivity.
-            </p>
-            <a href="assets/project-iot.jpg">Open simulation image</a>
-            <h3 style="margin-top:24px">Research interests</h3>
-            <p>I’m interested in two other areas of electrical engineering — analog and mixed-signal VLSI design and AI-driven power systems.</p>
-          </div>
-          <figure>
-            <img
-              loading="lazy"
-              src="assets/project-iot.jpg"
-              alt="CupCarbon map with overlapping sensor coverage areas"
-            />
-            <figcaption>IoT simulation / CupCarbon</figcaption>
-          </figure>
+      <section class="wrap block" id="research">
+        <header class="heading"><h2>Research interests</h2></header>
+        <div class="interests">
+          <article><h3>Power systems</h3><p>How can AI help grid operators anticipate changes in electricity demand?</p></article>
+          <article><h3>Analog &amp; mixed-signal VLSI</h3><p>How can integrated circuits convert small analog signals into digital data while using less power?</p></article>
+          <article><h3>Renewable energy</h3><p>How can power grids accommodate changing output from solar and wind generation?</p></article>
+          <article><h3>Embedded systems</h3><p>How can microcontrollers respond reliably to sensor inputs when timing and power are limited?</p></article>
         </div>
       </section>
       <section id="experience" class="wrap block">
@@ -662,13 +658,11 @@
             </article>
           </div>
           <div class="toolkit">
-            <span class="mono">Areas and tools I'm exploring</span>
+            <span class="mono">Engineering tools and skills</span>
             <div class="skill-list">
-              <span>Embedded Systems</span><span>ESP32</span><span>Arduino</span
-              ><span>MATLAB</span><span>IoT</span><span>Robotics</span
-              ><span>Digital Signal Processing</span><span>CupCarbon</span
-              ><span>Analog Electronics</span><span>VLSI</span
-              ><span>Networking</span><span>Renewable Energy</span>
+              <span>MATLAB</span><span>Cadence</span><span>Arduino</span><span>VLSI</span>
+              <span>ESP32</span><span>AutoCAD</span><span>Analog electronics</span>
+              <span>Signal processing</span><span>Embedded systems</span>
             </div>
           </div>
         </div>
@@ -720,7 +714,7 @@
 </div>
 <form id="message"><input required name="sender" placeholder="Your name" aria-label="Your name"><input required type="email" name="email" placeholder="Your email" aria-label="Your email"><textarea required rows="4" name="message" aria-label="Your message" placeholder="Your message"></textarea><button class="primary">Open in email app ↗</button></form>
 </div></div></section></main>
-<footer class="wrap"><div class="foot"><div><h3>Sabbir Ahmed</h3><p>Embedded systems and robotics at UIU.</p><div class="social quick" role="group" aria-label="Social profiles">
+<footer class="wrap"><div class="foot"><div><h3>Sabbir Ahmed</h3><p>Electrical and Electronic Engineering at UIU.</p><div class="social quick" role="group" aria-label="Social profiles">
               <a
                 href="https://www.linkedin.com/in/sabbirahmed360/"
                 target="_blank"

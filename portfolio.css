@@ -1085,3 +1085,42 @@ time{font:12px var(--mono)}
 .hero .copy h1{letter-spacing:-.035em}
 @media(min-width:1050px){.hero{padding-block:clamp(42px,4vw,66px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Engineering profile */
+.copy .tags a,.expertise span{
+  font:11px var(--mono);border:1px solid var(--line);
+  border-radius:7px;background:var(--fill);padding:6px 8px;
+}
+.copy .tags a{color:var(--muted)}
+.copy .tags a:hover,.expertise:hover span{color:var(--accent);border-color:var(--accent)}
+.profile{position:relative}
+.portrait-frame{position:relative}
+#motion{
+  position:absolute;bottom:10px;right:10px;height:38px;width:38px;
+  display:grid;place-items:center;color:white;background:#081426ae;
+  border:1px solid #ffffff57;backdrop-filter:blur(12px);border-radius:50%;
+}
+#motion[hidden]{display:none}
+.rim{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.rim rect{
+  width:calc(100% - 2px);height:calc(100% - 2px);fill:none;
+  stroke:#609aff;stroke-width:2;stroke-linecap:round;
+  stroke-dasharray:10 90;filter:drop-shadow(0 0 5px #337bff);
+  animation:orbit 9s linear infinite;
+}
+.rim rect+rect{stroke:#47e3cb;animation-delay:-4.5s;filter:drop-shadow(0 0 5px #24c7cd)}
+@keyframes orbit{to{stroke-dashoffset:-100}}
+.expertise{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:15px}
+.expertise span{font-size:clamp(10px,.91vw,12px);padding:8px 0;text-align:center;background:#477dfa12;color:var(--accent)}
+.pulse{display:block;width:100%;height:32px;margin:5px auto;fill:none;stroke:var(--accent);stroke-width:1.5}
+.pulse path{stroke-opacity:.38}
+.pulse use{stroke:var(--green);stroke-width:2.2;stroke-dasharray:56 344;animation:flow 3.4s linear infinite;filter:drop-shadow(0 0 3px #40dfbaba)}
+.pulse circle{fill:var(--accent);stroke:none}
+@keyframes flow{to{stroke-dashoffset:-400}}
+.profile.paused :is(rect,use){animation-play-state:paused}
+.interests{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.interests article{background:var(--tint);border-radius:16px;border:1px solid var(--line);padding:26px;box-shadow:var(--edge)}
+.interests h3{color:var(--accent)}
+@media(max-width:900px){.copy .tags a{font-size:10px}.expertise span{font-size:10px}}
+@media(max-width:760px){.interests{grid-template-columns:1fr}.copy .tags{display:grid;grid-template-columns:auto auto}.expertise span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.profile :is(rect,use){animation:none}#motion{display:none}.pulse use{display:none}}
