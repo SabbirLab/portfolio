@@ -6,7 +6,10 @@ I study Electrical and Electronic Engineering at United International University
 
 ## Interactive lab
 
-[Open the lab](https://sabbirlab.github.io/portfolio/#lab) to try three short demonstrations.
+[Open the lab](https://sabbirlab.github.io/portfolio/#lab) to try five short demonstrations.
+
+- **Wi-Fi RSSI** — Move the router to cover both desks. The simulated map uses a minimum distance of 1 m and an optional 7 dB wall loss. The [ESP32 project](https://sabbirlab.github.io/portfolio/#wifi) shows the separate measurement-based map.
+- **VLSI** — Toggle the two inputs of a CMOS NAND gate to discover its truth table. The diagram models transistors as ideal switches.
 
 - **Digital logic** — Select left, right or both and advance one clock edge at a time. The walkthrough follows the seven states documented in our [Verilog controller](https://github.com/SabbirLab/ford-thunderbird-sequential-taillight-fsm). Left takes priority when both requests arrive in idle. The accompanying waveform comes from the project repository.
 - **Transformer** — Compare our recorded readings of 22 V at no load and 20 V under rated load. The [100 VA transformer project](https://github.com/SabbirLab/Design-and-Construction-of-a-100-VA-Single-Phase-Step-Down-Transformer-220V-22V-) documents the measurements and calculations.

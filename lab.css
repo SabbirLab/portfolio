@@ -59,3 +59,15 @@
 .lamps i{background:linear-gradient(135deg,#f9983a1c,#f9983a08);border-color:#f995422f}
 #state{font-variant-numeric:tabular-nums}
 #work .info a[href="#lab"]{padding-top:4px}
+#wifi{scroll-margin-top:100px}
+.modes{flex-wrap:wrap;justify-content:center}
+.modes button{white-space:nowrap}
+@media(max-width:600px){.modes button{flex:1 0 28%}.modes{border-radius:20px}}
+#floor{display:block;width:100%;padding:0;border-radius:11px;overflow:hidden;margin:14px 0;cursor:crosshair}
+#floor canvas{display:block;width:100%}
+#nand{width:100%;display:block;max-height:245px;margin:10px auto;color:var(--muted);font:13px var(--mono);fill:currentColor;text-anchor:middle}
+#nand .closed{color:var(--green);font-weight:bold}
+:is(#radio,#silicon) .step button{flex:1;border:1px solid var(--line);padding:8px}
+:is(#radio,#silicon) .step button[aria-pressed=true]{color:var(--green);border-color:currentColor}
+#truth{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+#truth strong{color:var(--green)}
