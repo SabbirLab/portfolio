@@ -14,7 +14,7 @@ Extract the archive, then open index.html in a browser. No installation or build
 - Change typography, colours and responsive layouts in portfolio.css. Local font licenses are in the repository root.
 - Update certificate metadata in certificates.js and store the original files in assets/certificates. Use filenames without directory separators.
 - portfolio.js handles themes, filters, previews, menu navigation and copy-to-clipboard. Copy requires browser permission. Email links open a mail app. There is no server endpoint or tracking.
-- signal-hero.js contains the existing optional canvas animation. Browsers may restrict canvas access to local images under file URLs. Use the HTTP preview for the full effect.
+- signal-hero.js animates the SVG signal and portrait ring. The effect respects reduced motion. Keep wave.svg alongside portfolio.css for the background.
 - Replace assets/sahmed_CV.pdf to update the CV. Keep the filename or update both links.
 
 ## Release checks
