@@ -34,6 +34,8 @@
     <script defer src="certificates.js"></script>
     <script defer src="portfolio.js?v=eee3"></script>
     <script defer src="profile.js?v=projects4"></script>
+    <link rel="stylesheet" href="console.css?v=1">
+    <script defer src="console.js?v=1"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -798,15 +800,40 @@
               ></a>
             </div>
           </div>
-<div><h3>Navigation</h3><a href="#home">Home</a><a href="#work">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a></div>
-<div><h3>Direct contact</h3><a href="mailto:sahmedeee7@gmail.com">sahmedeee7@gmail.com</a><p>Dhaka, Bangladesh</p></div></div>
-<div class="row"><span>© Sabbir Ahmed</span><time id="clock"></time></div></footer>
+<div class="foot-nav"><h3>Navigation</h3>
+<a href="#home">Home</a><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a>
+<a href="#education">Education</a><a href="#certificates">Certificates</a>
+<button data-panel="admin" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14q2 0 2 2v8H3v-8q0-2 2-2Zm2 0V7a5 5 0 0 1 10 0v3M12 14v2"/></svg>Admin Login</button>
+<button data-panel="terminal" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM6 8l4 4-4 4m7 0h5"/></svg>Terminal</button></div>
+<div class="direct"><h3>Direct contact</h3>
+<a href="mailto:sahmedeee7@gmail.com"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></svg><span><b>Email</b>sahmedeee7@gmail.com</span></a>
+<p><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span><b>Location</b>Dhaka, Bangladesh</span></p></div></div>
+<div class="row"><span>© <span id="year">2026</span> Sabbir Ahmed. All rights reserved.</span><time id="clock"></time></div></footer>
+<button id="cli" data-panel="terminal" aria-haspopup="dialog" aria-label="Open portfolio terminal"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM6 8l4 4-4 4m7 0h5"/></svg>CLI<i></i></button>
 <dialog aria-labelledby="preview-title">
       <div class="row">
         <h3 id="preview-title"></h3>
         <form method="dialog"><button class="outline">Close ×</button></form>
       </div>
       <img alt="" /><a id="original">Open original</a>
+    </dialog>
+    <dialog class="utility" id="admin" aria-labelledby="admin-title">
+      <div class="row"><h3 id="admin-title"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14q2 0 2 2v8H3v-8q0-2 2-2Zm2 0V7a5 5 0 0 1 10 0v3M12 14v2"/></svg> Admin Login</h3><button class="dismiss" aria-label="Close admin login">×</button></div>
+      <p>Manage SabbirLab/portfolio on GitHub. Sign in there with an account that has write access to publish changes.</p>
+      <label for="destination">What would you like to manage?</label>
+      <select id="destination">
+        <option value="edit/main/index.html">Profile and projects</option>
+        <option value="edit/main/certificates.js">Certificates</option>
+        <option value="upload/main/assets">Upload images or CV</option>
+        <option value="settings/pages">GitHub Pages settings</option>
+      </select>
+      <a id="github-admin" class="primary" href="https://github.com/SabbirLab/portfolio/edit/main/index.html" target="_blank" rel="noopener noreferrer">Continue to GitHub</a>
+    </dialog>
+    <dialog class="utility" id="terminal" aria-labelledby="term-title">
+      <div class="row"><h3 id="term-title"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM6 8l4 4-4 4m7 0h5"/></svg> Portfolio terminal</h3><button class="dismiss" aria-label="Close terminal">×</button></div>
+      <div id="output" role="log" aria-live="polite" tabindex="0"></div>
+      <div id="shortcuts"><button>help</button><button>skills</button><button>projects</button><button>research</button><button>contact</button></div>
+      <form id="command"><label for="line">sabbir ~ $</label><input id="line" aria-label="Portfolio command" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="Type help" enterkeyhint="go"><button aria-label="Run command">↵</button></form>
     </dialog>
   </body>
 </html>
