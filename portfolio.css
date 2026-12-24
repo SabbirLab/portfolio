@@ -1146,3 +1146,32 @@ time{font:12px var(--mono)}
 .project .info>p{min-height:4.95em}
 .project .zoom{font-family:system-ui,sans-serif}
 .project .media span{display:none}
+
+/* Portfolio masthead and technical sections */
+.bar{width:min(888px,94%)}
+.bar .row{padding-inline:20px 10px}
+.logo svg{width:24px;height:24px}
+#find{min-height:36px}
+.board-art{position:absolute;pointer-events:none;top:50%;left:calc(50% + min(30vw,378px));width:min(49vw,592px);transform:translate(-50%,-50%);opacity:.29;color:var(--accent)}
+.hero .copy h1{font-size:clamp(52px,6.1vw,86px);font-weight:750;line-height:1.1;margin:24px 0 10px;letter-spacing:-.057em}
+.copy .discipline{font-size:clamp(19px,1.86vw,26px);font-weight:600;line-height:1.35;letter-spacing:-.03em;color:var(--accent);margin:0 0 20px}
+.copy p:not(.discipline){max-width:56ch;font-size:clamp(15px,1.18vw,17px);line-height:1.8}
+.copy .actions{margin-top:29px}
+.profile .row{margin-top:17px}
+.profile .status{letter-spacing:.02em}
+.cap i{display:grid;place-items:center;height:42px;margin-bottom:20px}
+.cap h3{line-height:1.35}
+.cap a,.interests article{background:linear-gradient(145deg,var(--fill),transparent),var(--tint)}
+.interests article{border-top:2px solid color-mix(in srgb,var(--accent) 47%,transparent)}
+.interests article:nth-child(2),.interests article:nth-child(3){border-top-color:color-mix(in srgb,var(--green) 47%,transparent)}
+#work .heading p{max-width:56ch}
+#experience h4{font-weight:600;color:var(--accent)}
+@media(max-width:1040px){.bar{max-width:650px}.board-art{left:78%}}
+@media(max-width:760px){
+  .hero .copy h1{font-size:clamp(39px,11.5vw,63px);margin:19px 0 8px}
+  .copy .discipline{margin:0 auto 16px;font-size:clamp(16px,4.6vw,21px)}
+  .copy p:not(.discipline){line-height:1.7}
+  .board-art{top:auto;bottom:40px;left:50%;width:510px;transform:translateX(-50%)}
+  .bar .row{padding-inline:14px 8px}.logo svg{width:20px}
+  .profile .row{margin-inline:0}.profile .row h2{font-size:16px}
+}
