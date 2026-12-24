@@ -1,0 +1,61 @@
+.copy p a,#lab a,.research-records a{color:var(--accent)}
+.copy p a:hover,#lab a:hover,.research-records a:hover{text-decoration:underline}
+.copy .lab-link{color:var(--accent);padding:12px 3px}
+.copy .lab-link:after{transform:rotate(135deg)}
+#lab{padding-top:clamp(32px,4vw,68px)}
+#lab .heading p{max-width:60ch}
+.bench{border:1px solid var(--line);box-shadow:var(--edge);background:linear-gradient(125deg,#537fff0c,transparent),var(--tint);border-radius:26px;padding:clamp(15px,3vw,36px)}
+.modes,.directions,.load,.step{display:flex;gap:6px;align-items:center}
+.modes{width:fit-content;margin:auto;padding:5px;background:var(--fill);border:1px solid var(--line);border-radius:30px}
+.bench button{padding:10px 18px;font:600 14px Jakarta,sans-serif;border-radius:22px;color:var(--muted);min-height:42px}
+.bench button:hover{color:var(--text)}
+.bench button[aria-pressed=true]{color:var(--text);background:color-mix(in srgb,var(--text) 11%,transparent);box-shadow:var(--edge)}
+.experiment{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;margin-top:30px}
+.experiment h3{font-size:clamp(24px,2.4vw,34px);margin-top:14px;line-height:1.23}
+.experiment a,.research-records a{display:inline-block;font:600 14px Jakarta;margin-top:20px}
+.scope{padding:clamp(18px,2.7vw,30px);background:linear-gradient(#749bff0a 1px,transparent 1px),linear-gradient(90deg,#749bff0a 1px,transparent 1px),var(--bg);background-size:24px 24px;border:1px solid var(--line);border-radius:18px;min-width:0}
+.readout,.scope label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:13px var(--mono);color:var(--muted)}
+.readout output{font:600 21px var(--mono);color:var(--green)}
+.lamps{display:grid;grid-template-columns:repeat(3,1fr) .8fr repeat(3,1fr);gap:5px;margin:26px 0}
+.lamps i{display:block;height:42px;border:1px solid var(--line);border-radius:7px;background:var(--fill)}
+.lamps i:nth-child(4){grid-column:5}
+.lamps i.on{background:linear-gradient(#ffcc72,#fb762d);box-shadow:0 0 18px #ff913555;border-color:#ffb260}
+.directions button,.load button{flex:1;border:1px solid var(--line);padding:8px}
+.step{margin-top:16px}
+#advance{background:var(--text);color:var(--bg);flex:1}
+.gauge{height:24px;border-radius:6px;background:var(--fill);margin:26px 0;overflow:hidden}
+.gauge i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4880ef,#44d7b2)}
+.scope label{margin-top:24px}
+#sun{padding:0;accent-color:var(--accent);width:100%;height:38px;cursor:pointer}
+.equation{font:12px/1.6 var(--mono);margin-top:16px;color:var(--muted)}
+#reset-query{display:block;margin:16px auto}
+#reset-query[hidden],.experiment[hidden]{display:none}
+#filters{max-width:900px}
+.interests article{display:flex;flex-direction:column}
+.interests h3{margin:14px 0 0;color:var(--text)}
+.interests p{margin-bottom:20px}
+.metric{display:block;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font:13px/1.5 var(--mono);color:var(--muted)}
+.metric:before{content:"Measure · ";color:var(--green)}
+.research-records article{background:var(--tint);margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:24px}
+.research-records h3{margin-top:10px}
+.project .info{min-width:0}
+.project .info h3{line-height:1.22}
+.project.expanded{border-color:var(--accent)}
+.project .info>p{min-height:5.1em}
+#work .projects:has(.expanded) .project:not(.expanded){align-self:start}
+@media(max-width:820px){
+ .experiment{grid-template-columns:1fr;gap:20px}
+ .modes{width:100%;justify-content:center}
+ .modes button{font-size:12px;flex:1;padding:7px 4px}
+ .bench{padding:14px}
+ .scope{padding:14px}
+ .readout output{font-size:17px}
+ .lamps{margin:20px 0}
+ .lamps i{height:32px}
+ .step button,.directions button{font-size:13px;padding:8px 10px}
+ .copy .lab-link{padding:8px 0;font-size:13px}
+}
+@media(max-width:440px){.copy .lab-link{width:100%;justify-content:center}.modes{gap:1px}.modes button{font-size:11px}.readout{font-size:12px}}
+.lamps i{background:linear-gradient(135deg,#f9983a1c,#f9983a08);border-color:#f995422f}
+#state{font-variant-numeric:tabular-nums}
+#work .info a[href="#lab"]{padding-top:4px}

@@ -36,7 +36,9 @@
     <script defer src="portfolio.js?v=editor1"></script>
     <script defer src="profile.js?v=editor1"></script>
     <link rel="stylesheet" href="console.css?v=2">
-    <script defer src="console.js?v=2"></script>
+    <script defer src="console.js?v=lab1"></script>
+    <link rel="stylesheet" href="lab.css?v=1">
+    <script defer src="lab.js?v=1"></script>
   </head>
   <body>
     <a href="#main" class="skip">Skip to content</a>
@@ -67,9 +69,9 @@
    <small class="status">Open to research collaborations</small>
    <h1>Sabbir Ahmed</h1>
    <p class="discipline">Electrical &amp; Electronic Engineering</p>
-   <p>I study power systems and VLSI design as an undergraduate at United International University. I helped design power distribution for a <a href="#building" style="color:var(--accent)">six-storey building</a> and tested electronics for the <a href="#rover" style="color:var(--accent)">UIU Mars Rover Team</a>.</p>
+   <p>I’m an EEE undergraduate at United International University. I’ve tested a <a href="#transformer">100 VA transformer</a>, designed a <a href="#logic">Verilog controller</a> with a teammate and integrated electronics for the <a href="#rover">UIU Mars Rover Team</a>.</p>
    <div class="tags"><a href="#research">Power systems</a><a href="#research">VLSI</a><a href="#research">Renewable energy</a><a href="#research">Embedded systems</a></div>
-   <div class="actions"><a class="primary" href="#work">View projects</a><a class="outline" href="assets/sahmed_CV.pdf" target="_blank" rel="noopener">View CV</a></div>
+   <div class="actions"><a class="primary" href="#work">View projects</a><a class="outline" href="assets/sahmed_CV.pdf" target="_blank" rel="noopener">View CV</a><a class="lab-link" href="#lab">Interactive lab</a></div>
    <div class="social quick" role="group" aria-label="Social profiles">
               <a
                 href="https://www.linkedin.com/in/sabbirahmed360/"
@@ -173,15 +175,63 @@
     <use href="#trace"/>
     <circle cx="46" cy="14" r="2.5"/><circle cx="263" cy="14" r="2.5"/>
    </svg>
-   <div class="numbers"><a href="#experience"><b>3rd</b>ARC 2025</a><a href="#experience"><b>6th</b>URC 2025</a><a href="#work"><b>8</b>Projects</a></div>
+   <div class="numbers"><a href="#experience"><b>3rd</b>ARC 2025</a><a href="#experience"><b>6th</b>URC 2025</a><a href="#work"><b>9</b>Projects</a></div>
 
   </aside>
  </div>
 </section>
+<section class="wrap block" id="lab" aria-labelledby="lab-heading">
+  <header class="heading"><h2 id="lab-heading">Interactive lab</h2><p>Step through a controller, compare bench readings or test a solar power estimate.</p></header>
+  <div class="bench">
+    <div class="modes" role="group" aria-label="Choose a demonstration">
+      <button aria-pressed="true" aria-controls="sequencer">Digital logic</button>
+      <button aria-pressed="false" aria-controls="power-test">Transformer</button>
+      <button aria-pressed="false" aria-controls="solar">Solar PV</button>
+    </div>
+    <div class="experiment" id="sequencer">
+      <div><small>01 / Verilog · Design walkthrough</small><h3>Six lamps, seven states</h3>
+        <p>Choose a turn signal, then advance the clock. Three lamps light in sequence before the controller returns to idle. Try both inputs to see which side takes priority.</p>
+        <a href="#logic">Read the case study →</a>
+      </div>
+      <div class="scope">
+        <div class="readout"><span id="state">State A · Idle</span><output id="bits" aria-live="polite">000000</output></div>
+        <div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="directions" role="group" aria-label="Input request"><button aria-pressed="true">Left</button><button aria-pressed="false">Right</button><button aria-pressed="false">Both</button></div>
+        <div class="step"><button id="advance">Next clock edge →</button><button id="rst">Reset</button></div>
+      </div>
+    </div>
+    <div class="experiment" id="power-test" hidden>
+      <div><small>02 / Power · Lab measurements</small><h3>Where did the 2 V go?</h3>
+        <p>The primary stayed at 220 V. Under load, winding resistance and leakage reactance contributed to the drop in secondary voltage. Compare the two recorded test points.</p>
+        <a href="#transformer">Read the test results →</a>
+      </div>
+      <div class="scope">
+        <div class="readout"><span>Secondary voltage</span><output id="volts" aria-live="polite">22 V</output></div>
+        <div class="gauge"><i></i></div>
+        <div class="load" role="group" aria-label="Test condition"><button aria-pressed="true">No load</button><button aria-pressed="false">Rated load</button></div>
+        <p>Regulation = (22 − 20) / 20 × 100 = <strong>10%</strong></p>
+      </div>
+    </div>
+    <div class="experiment" id="solar" hidden>
+      <div><small>03 / Renewables · Illustrative model</small><h3>When does solar output flatten?</h3>
+        <p>Vary irradiance on a 5 kW array. This example assumes 96% conversion efficiency and a 4 kW inverter limit. It ignores temperature, shading and wiring losses.</p>
+        <a href="#research">Explore research interests →</a>
+      </div>
+      <div class="scope">
+        <div class="readout"><span>AC output</span><output id="ac">3.84 kW</output></div>
+        <label for="sun">Irradiance <output id="sun-value">800 W/m²</output></label>
+        <input id="sun" type="range" min="0" max="1100" step="10" value="800">
+        <p id="clipping" aria-live="polite"></p>
+        <div class="equation">AC = min(4, 5 × irradiance / 1000 × 0.96) kW</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="about" class="wrap block">
  <header class="heading"><h2>Technical expertise</h2></header>
  <div class="cap">
- <a href="#research"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></i><h3>VLSI design</h3><p>I use Cadence for circuit design. My main interests are analog circuits and mixed-signal interfaces.</p><span>Research interests ↗</span></a>
+ <a href="#logic"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg></i><h3>Digital design &amp; VLSI</h3><p>I used Cadence to simulate a seven-state Verilog controller. We checked the design again with Icarus Verilog.</p><span>View verification results ↗</span></a>
  <a href="#voice-access"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-9 5 18 3-9h5"/></svg></i><h3>MATLAB</h3><p>I built a MATLAB interface that records speech and displays the frequency spectra of the input and its closest match.</p><span>View voice access system ↗</span></a>
  <a href="#rover"><i><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9h4v6H7zM15 9h2m-2 3h2m-2 3h2M7 2v3m5-3v3m5-3v3M7 19v3m5-3v3m5-3v3"/></svg></i><h3>Arduino &amp; embedded systems</h3><p>I use Arduino and ESP32 boards to interface with sensors, drive motors and test hardware.</p><span>View rover electronics ↗</span></a>
  </div>
@@ -189,7 +239,7 @@
 <section id="work" class="wrap block">
         <header class="heading">
           <small>01 / Portfolio</small>
-          <h2>Engineering projects</h2><p>Explore the designs, measurements and testing behind each project.</p>
+          <h2>Engineering projects</h2><p>Select a project’s engineering notes to see the design decisions, measurements and limitations.</p>
         </header>
         <input type="search" id="search" placeholder="Search projects…" aria-label="Search projects">
         <div
@@ -199,6 +249,7 @@
           aria-label="Filter projects"
           hidden
         ></div>
+        <button hidden id="reset-query" class="outline">No projects found · Clear filters</button>
         <div class="projects">
           <article id="building" tabindex="-1" class="project" data-category="Power">
             <div class="media" style="--preview:url('assets/autocad.jpg')">
@@ -222,7 +273,7 @@
                 </p>
                 <h4>Deliverables</h4>
                 <p>
-                  We grouped loads by sub-distribution board and main distribution board, then prepared a single-line diagram. Our drawings also covered earthing, lightning protection and fire detection.
+                  We traced each circuit from the room layout to its sub-distribution board, combined those loads at the main board and documented the connections in a single-line diagram. Our drawings also covered earthing, lightning protection and fire detection.
                 </p>
               </details>
               <a
@@ -243,7 +294,7 @@
               >
             </div>
           </article>
-          <article class="project" data-category="Power">
+          <article id="transformer" tabindex="-1" class="project" data-category="Power">
             <div class="media" style="--preview:url('assets/project-transformer.jpg')">
               <img
                 loading="lazy"
@@ -255,7 +306,7 @@
               <small>220 V / 22 V · 50 Hz</small>
               <h3>100 VA transformer</h3>
               <p>
-                Our 220 V transformer delivered 22 V with no load and 20 V at rated load.
+                We wound a 10∶1 transformer and measured 10% voltage regulation under load.
               </p>
               <details>
                 <summary>Engineering notes</summary>
@@ -267,8 +318,9 @@
                 <h4>Lab observations</h4>
                 <p>
                   With 220 V on the primary, the secondary measured 22 V at no
-                  load and 20 V during the rated-load test. We also checked the
-                  output waveform with an oscilloscope.
+                  load and 20 V during the rated-load test. The oscilloscope showed a sinusoidal output near 50 Hz.</p>
+                <h4>What the measurements show</h4>
+                <p>The secondary voltage fell by 2 V under load. Dividing that drop by the 20 V loaded reading gives 10% voltage regulation. Our recorded power readings were 70 W in and 66 W out, or about 94.3% efficiency at that test point.
                 </p>
               </details>
               <a
@@ -366,13 +418,32 @@
               >
             </div>
           </article>
+          <article id="logic" tabindex="-1" class="project" data-category="Digital">
+            <div class="media" style="--preview:url('waveform.png')">
+              <img loading="lazy" src="waveform.png" alt="Verilog timing diagram showing the clock, reset, requests and six lamp outputs"><span>05</span>
+            </div>
+            <div class="info">
+              <small>Cadence · Verilog · FSM</small>
+              <h3>Sequential tail lights</h3>
+              <p>Our seven-state controller passed all 12 checks in a self-checking Verilog testbench.</p>
+              <details>
+                <summary>Engineering notes</summary>
+                <h4>Design challenge</h4>
+                <p>Hasan Rayhan Rabbe and I modeled a sequential turn signal for UIU’s Digital Electronics Lab. Six output bits encode the lamp pattern directly, so the Moore machine needs no separate output decoder.</p>
+                <h4>Verification</h4>
+                <p>We simulated the design in Cadence and checked it again with Icarus Verilog. A left request wins when both inputs are asserted in idle. The active-low asynchronous reset clears the lights without waiting for another clock edge.</p>
+                <a href="#lab">Step through the logic →</a>
+              </details>
+              <a href="https://github.com/SabbirLab/ford-thunderbird-sequential-taillight-fsm" target="_blank" rel="noopener">GitHub repository</a>
+            </div>
+          </article>
           <article class="project" data-category="Robotics">
             <div class="media" style="--preview:url('assets/project-bus.jpg')">
               <img
                 loading="lazy"
                 src="assets/project-bus.jpg"
                 alt="Smart bus alert"
-              /><span>05</span>
+              /><span>06</span>
             </div>
             <div class="info">
               <small>ESP32 · Bluetooth</small>
@@ -419,7 +490,7 @@
                 loading="lazy"
                 src="assets/project-builds.jpg"
                 alt="Joystick-controlled RC car"
-              /><span>06</span>
+              /><span>07</span>
             </div>
             <div class="info">
               <small>ESP32 · ESP-NOW</small>
@@ -466,7 +537,7 @@
                 loading="lazy"
                 src="assets/project-wifi.jpg"
                 alt="Wi-Fi coverage mapping"
-              /><span>07</span>
+              /><span>08</span>
             </div>
             <div class="info">
               <small>ESP32 · MATLAB</small>
@@ -499,7 +570,7 @@
                 loading="lazy"
                 src="assets/project-iot.jpg"
                 alt="Wireless sensor networks"
-              /><span>08</span>
+              /><span>09</span>
             </div>
             <div class="info">
               <small>CupCarbon · IoT</small>
@@ -528,13 +599,14 @@
         </div>
       </section>
       <section class="wrap block" id="research">
-        <header class="heading"><h2>Research interests</h2></header>
+        <header class="heading"><h2>Research interests</h2><p>Questions I’d like to investigate, with a starting point for each study.</p></header>
         <div class="interests">
-          <article><h3>Power systems</h3><p>I want to study how AI can forecast electricity demand and help engineers plan distribution networks.</p></article>
-          <article><h3>Analog &amp; mixed-signal VLSI</h3><p>I want to explore how circuit designers balance power consumption and accuracy when converting analog signals to digital data.</p></article>
-          <article><h3>Renewable energy</h3><p>I’m interested in how grids can integrate solar and wind generation as their output changes throughout the day.</p></article>
-          <article><h3>Embedded systems</h3><p>My work with ESP32 boards led me to explore how microcontrollers process sensor data under tight timing and power constraints.</p></article>
+          <article><small>01 / Proposed study</small><h3>AI for power systems</h3><p>Can a demand forecast improve on simply using the same hour last week? I’d compare both approaches on unseen days and examine errors during peak demand.</p><span class="metric">Peak-hour forecast error</span></article>
+          <article><small>02 / Proposed study</small><h3>Analog &amp; mixed-signal VLSI</h3><p>How much power can a comparator save before delay becomes a problem? I’d sweep the bias current in Cadence and compare switching delays at the same input amplitude.</p><span class="metric">Power and propagation delay</span></article>
+          <article><small>03 / Proposed study</small><h3>Renewable energy</h3><p>How much solar generation does an inverter limit on clear days? I’d compare time-series estimates with measured output before drawing conclusions about inverter sizing.</p><span class="metric">Energy lost to clipping</span></article>
+          <article><small>04 / Proposed study</small><h3>Embedded systems</h3><p>How long can a sensor node sleep without missing short events? I’d vary the ESP32 wake interval and record both current draw and missed triggers.</p><span class="metric">Current draw and missed events</span></article>
         </div>
+        <div class="research-records"></div>
       </section>
       <section id="experience" class="wrap block">
         <header class="heading">
@@ -664,7 +736,7 @@
             <div class="skill-list">
               <span>MATLAB</span><span>Cadence</span><span>Arduino</span><span>VLSI</span>
               <span>ESP32</span><span>AutoCAD</span><span>Analog electronics</span>
-              <span>Signal processing</span><span>Embedded systems</span>
+              <span>Verilog</span><span>MATLAB Simulink</span><span>Signal processing</span><span>Embedded systems</span>
               <span>Load calculations</span><span>Single-line diagrams</span>
             </div>
           </div>

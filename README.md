@@ -4,7 +4,18 @@
 
 I study Electrical and Electronic Engineering at United International University in Dhaka, Bangladesh. My interests include power systems, analog and mixed-signal VLSI, renewable energy and embedded systems.
 
+## Interactive lab
+
+[Open the lab](https://sabbirlab.github.io/portfolio/#lab) to try three short demonstrations.
+
+- **Digital logic** — Select left, right or both and advance one clock edge at a time. The walkthrough follows the seven states documented in our [Verilog controller](https://github.com/SabbirLab/ford-thunderbird-sequential-taillight-fsm). Left takes priority when both requests arrive in idle. The accompanying waveform comes from the project repository.
+- **Transformer** — Compare our recorded readings of 22 V at no load and 20 V under rated load. The [100 VA transformer project](https://github.com/SabbirLab/Design-and-Construction-of-a-100-VA-Single-Phase-Step-Down-Transformer-220V-22V-) documents the measurements and calculations.
+- **Solar PV** — Explore an illustrative 5 kW array with 96% conversion efficiency and a 4 kW AC limit. This simplified calculation uses a linear response to irradiance and omits shading, wiring and temperature effects. It gives instantaneous power, not energy yield or measured site data.
+
 ## Selected work
+
+- [Sequential tail lights](https://sabbirlab.github.io/portfolio/#logic) includes a Cadence and Verilog design by Sabbir Ahmed and Hasan Rayhan Rabbe. The project reports 12 successful testbench checks.
+- [Transformer test](https://sabbirlab.github.io/portfolio/#transformer) explains the difference between voltage regulation and efficiency.
 
 - [Residential electrical design](https://sabbirlab.github.io/portfolio/#building) covers the load calculations, lighting plan and power distribution for a six-storey building.
 - [UIU Mars Rover Team](https://sabbirlab.github.io/portfolio/#rover) describes my work on electronics integration and subsystem testing.
@@ -25,14 +36,23 @@ I study Electrical and Electronic Engineering at United International University
 | --- | --- |
 | Profile | Name, headline, bio, availability, card subtitle, footer text, portrait and PDF CV |
 | Contact | Email, location and social links |
-| Expertise | Four card skills, tools, expertise cards and research interests |
+| Expertise | Four card skills, tools and expertise cards |
+| Research | Proposed studies, metrics and separate research records with optional report links |
 | Background | Education, roles, awards text and academic recognition |
-| Projects | Add projects, edit categories, images, links and notes, or remove non-featured projects. The three linked projects stay editable in place to preserve homepage links. |
+| Projects | Add projects, edit categories, images, links and notes, or remove non-featured projects. The five linked projects stay editable in place to preserve homepage links. |
 | Certificates | Add, edit or remove credentials, verification links and certificate scans |
 
 Use JPG, PNG or WebP images. The CV accepts PDF, and certificates accept images or PDF. Each upload can be up to 4 MB. The editor limits the exported page to 12 MB including embedded files. Compress large images before uploading. Keep backups of original files.
 
 **Privacy** — The editor does not ask for a password or access token. Only enter GitHub credentials on GitHub. Drafts use IndexedDB and can be lost if browser data is cleared. Published content, previous revisions and files in this public repository can be read by others. Check CVs and certificates for private information before publishing.
+
+## Prepare a project before publication
+
+Under **Projects → Private project draft**, save one unfinished project locally. You can enter partial notes, leave fields blank, and return from the same browser. This separate saved draft stays out of normal previews and downloads. A person using your browser profile could still access it. Back up your work elsewhere before clearing site data.
+
+Once the results are ready, fill in the design and test conditions, results, limitations and image. Select **Add to Projects**, review the new card, save the page draft and publish using the steps above. Use **Clear** in the private project window to remove the separate working copy.
+
+Use the **Research** tab to edit study questions and metrics. Add a research record only when you have work to report. Include the status, date, authors, methods and findings, with an optional HTTPS link to the report.
 
 ## Terminal
 
@@ -44,7 +64,7 @@ Select the floating **CLI** button or **Terminal** in the footer. Commands run i
 | `about`, `skills`, `research`, `contact` | Read profile details |
 | `projects` or `projects matlab` | List projects or search by keyword |
 | `open 4` | Open the fourth project's engineering notes |
-| `go education` | Jump to a section |
+| `go lab`, `go education` | Jump to a section |
 | `theme`, `admin`, `clear`, `exit` | Switch theme, open the editor menu, clear output or close the terminal |
 
 Use the up and down arrows for command history and Escape to close. Ctrl+K or Command+K opens project search on the main page.
@@ -67,6 +87,7 @@ Open [the portfolio](http://127.0.0.1:8000/) or [the editor](http://127.0.0.1:80
 | `editor.html`, `editor.js` | Local form, drafts, preview and page export |
 | `portfolio.css`, `console.css` | Layout, responsive styling, light and dark themes, card animation and dialogs |
 | `portfolio.js`, `profile.js` | Filters, search, image viewer, contact drafts, project links, clock and motion controls |
+| `lab.js`, `lab.css`, `waveform.png` | Interactive experiments, research cards and digital simulation waveform |
 | `console.js` | Portfolio terminal and footer actions |
 | `certificates.js` | Initial certificate list. After the first editor export, the embedded list in `index.html` takes priority. |
 | `assets/` | Original images, CV and scans used by the initial page |

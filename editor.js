@@ -141,10 +141,35 @@ function expertise(){
     text(box,'Area',a.querySelector('h3'));text(box,'Description',a.querySelector('p'),'long');
     text(box,'Link label',a.querySelector('span'));
   });
+}
+function research(){
+  const records=q('.research-records');
+  if (!records){element(fields,'p','This older draft predates research records. Start from the live version to add them.');return;}
+  element(fields,'p','Keep proposed work separate from completed research. A record appears on the portfolio only after publication.');
+  button(fields,'+ Add research record',()=>{
+    if(!valid())return;
+    const item=doc.createElement('article');
+    item.innerHTML='<small>Project report</small><h3>New research record</h3><p></p>';
+    records.append(item);mark();render();fields.lastChild.open=true;fields.lastChild.scrollIntoView();
+  });
   all('.interests article').forEach((a,i)=>{
     const box=group(clean(a.querySelector('h3')));
     text(box,'Short label on homepage',all('.copy .tags a')[i]);
     text(box,'Research interest',a.querySelector('h3'));text(box,'Description',a.querySelector('p'),'long');
+    if(a.querySelector('.metric'))text(box,'Evaluation metric',a.querySelector('.metric'));
+  });
+  all('.research-records article').forEach(item=>{
+    const box=group(clean(item.querySelector('h3')));
+    text(box,'Type and date',item.querySelector('small'));
+    text(box,'Title',item.querySelector('h3'));
+    text(box,'Authors, methods and findings',item.querySelector('p'),'long');
+    let link=item.querySelector('a');
+    field(box,'Report or paper URL · optional',link?.href,v=>{
+      if(!v){link?.remove();link=null;return;}
+      if(!link)link=element(item,'a','Read report');
+      link.href=v;link.target='_blank';link.rel='noopener noreferrer';
+    },'url',true);
+    button(box,'Remove record',()=>{if(confirm('Remove this record from the draft?')){item.remove();box.remove();mark();}},'remove');
   });
 }
 function background(){
@@ -168,6 +193,8 @@ function projects(){
     item.innerHTML='<div class="media"><img loading="lazy" src="assets/umrt-logo.webp" alt="New project"><span></span></div><div class="info"><small>Engineering</small><h3>New project</h3><p></p><details><summary>Engineering notes</summary><p></p></details></div>';
     q('.projects').append(item);renumber();mark();render();fields.lastChild.open=true;fields.lastChild.scrollIntoView();
   });
+  button(fields,'Private project draft',openPad);
+  element(fields,'p','Use Private project draft to prepare unfinished work without including it in the site export.');
   all('.project').forEach(item=>{
     const get=s=>item.querySelector(s),title=get('h3'),box=group(clean(title));
     field(box,'Project name',clean(title),v=>{title.textContent=v;get('img').alt=v;box.firstChild.textContent=v;});
@@ -206,7 +233,83 @@ function certificates(){
     },'remove');
   }
 }
-const sections={Profile:profile,Contact:contact,Expertise:expertise,Background:background,Projects:projects,Certificates:certificates};
+// This separate IndexedDB record is never read by pageHTML or the public site.
+const padKey=key+'-private-project';
+let pad={}, padDirty=false;
+const padFields=[
+  ['name','Project title','Analog circuit design'],
+  ['category','Category','VLSI'],
+  ['tools','Tools','Cadence · circuit simulation'],
+  ['summary','Project summary','Describe the design objective.'],
+  ['method','Design and test conditions','Topology, process, supply, load, corners and simulation setup'],
+  ['results','Results and limitations','Enter measured or simulated values with units.'],
+  ['url','GitHub or report URL · optional','https://github.com/']
+];
+async function openPad(){
+  if(!valid())return;
+  try{pad=await storage('readonly',s=>s.get(padKey))||{};}
+  catch{error.textContent='Browser storage is unavailable. Enable site storage to use the private draft.';return;}
+  const root=$('#pad-fields');
+  root.replaceChildren();
+  $('#pad-status').textContent='';
+  padDirty=false;
+  for(const [name,label,hint] of padFields){
+    const input=element(element(root,'label',label),['summary','method','results'].includes(name)?'textarea':'input');
+    input.placeholder=hint;input.value=pad[name]||'';
+    input.oninput=()=>{pad[name]=input.value;padDirty=true;$('#pad-status').textContent='Unsaved project draft';};
+  }
+  const fileInput=element(element(root,'label','Schematic or waveform · JPG, PNG or WebP'),'input');
+  fileInput.type='file';fileInput.accept='image/png,image/jpeg,image/webp';
+  const img=element(root,'img');img.hidden=!pad.image;if(pad.image)img.src=pad.image;
+  fileInput.onchange=async()=>{
+    const f=fileInput.files[0];if(!f)return;
+    $('#pad-save').disabled=$('#pad-add').disabled=true;
+    try{
+      if(!fileInput.accept.split(',').includes(f.type)||f.size>4194304)throw Error();
+      const url=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});
+      const photo=new Image();photo.src=url;await photo.decode();
+      img.src=url;img.hidden=false;pad.image=url;padDirty=true;
+      $('#pad-status').textContent='Unsaved image';
+    }catch{fileInput.value='';$('#pad-status').textContent='Use a valid JPG, PNG or WebP up to 4 MB.';}
+    finally{$('#pad-save').disabled=$('#pad-add').disabled=false;}
+  };
+  $('#project-pad').showModal();
+}
+async function savePad(){
+  try{await storage('readwrite',s=>s.put(pad,padKey));padDirty=false;$('#pad-status').textContent='Saved on this device only.';return true;}
+  catch{$('#pad-status').textContent='Storage failed. Check available space.';return false;}
+}
+$('#pad-save').onclick=savePad;
+$('#project-pad').oncancel=e=>{if(padDirty && !confirm('Close without saving project changes?'))e.preventDefault();};
+$('#project-pad').onclose=()=>{padDirty=false;};
+$('#pad-close').onclick=()=>{if(!padDirty||confirm('Close without saving project changes?'))$('#project-pad').close();};
+$('#pad-clear').onclick=async()=>{
+  if(!confirm('Delete the private project draft from this browser?'))return;
+  await storage('readwrite',s=>s.delete(padKey));$('#project-pad').close();
+};
+$('#pad-add').onclick=async()=>{
+  const msg=$('#pad-status');
+  if(padFields.slice(0,-1).some(([name])=>!pad[name]?.trim())||!pad.image){msg.textContent='Fill in the project details and select a schematic or image first.';return;}
+  let url;
+  if(pad.url?.trim()){
+    try{url=new URL(pad.url);if(url.protocol!=='https:')throw Error();}
+    catch{msg.textContent='Enter a valid HTTPS address.';return;}
+  }
+  if(all('.project h3').some(n=>clean(n).toLowerCase()===pad.name.trim().toLowerCase())){msg.textContent='This title already exists in Projects.';return;}
+  if(!await savePad())return;
+  const article=doc.createElement('article');
+  article.className='project';article.dataset.category=pad.category.trim();
+  const media=element(article,'div','','media'),img=element(media,'img');
+  img.src=pad.image;img.alt=pad.name;img.loading='lazy';element(media,'span');
+  const info=element(article,'div','','info');
+  element(info,'small',pad.tools);element(info,'h3',pad.name.trim());element(info,'p',pad.summary);
+  const notes=element(info,'details');
+  element(notes,'summary','Engineering notes');element(notes,'h4','Design and test conditions');
+  element(notes,'p',pad.method);element(notes,'h4','Results and limitations');element(notes,'p',pad.results);
+  if(url){const link=element(info,'a','Project link');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';}
+  q('.projects').append(article);renumber();mark();$('#project-pad').close();render();fields.lastChild.open=true;fields.lastChild.scrollIntoView();
+};
+const sections={Profile:profile,Contact:contact,Expertise:expertise,Research:research,Background:background,Projects:projects,Certificates:certificates};
 function render(){
   fields.replaceChildren();element(fields,'h2',section);sections[section]();
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===section)));
@@ -277,7 +380,7 @@ $('#publish').onclick=async()=>{
     $('#steps').showModal();
   }catch(e){error.textContent=e.message;}
 };
-window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(dirty||padDirty){e.preventDefault();e.returnValue='';}});
 (async()=>{
   try{
     source=await getPage();

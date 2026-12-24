@@ -18,6 +18,10 @@ input[type=file]{font-size:13px}textarea{resize:vertical;min-height:110px}img{wi
 details{background:#ffffff04;border:1px solid #ffffff14;border-radius:12px;margin:12px 0;padding:14px}summary{cursor:pointer;font-weight:650}.remove{color:#ffb8ac;margin-top:14px}
 footer{margin:18px 0 60px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}#status{flex:1;min-width:190px}dialog{width:min(94%,600px);color:inherit}dialog::backdrop{background:#000b;backdrop-filter:blur(7px)}#preview{width:97%;max-width:none;height:95dvh;max-height:none;padding:10px}iframe{width:100%;height:calc(100% - 56px);border:none;border-radius:14px;background:#0b0c10}#preview .actions{justify-content:space-between;margin-bottom:8px}li{margin:10px 0}button:disabled{opacity:.5}#error{color:#ffb4aa}
 @media(max-width:570px){button,.btn{padding:11px;font-size:13px}nav{gap:5px}details{padding:10px}}
+#project-pad{max-height:89dvh}#project-pad .actions{margin:12px 0;justify-content:space-between}
+#pad-status{color:#89e9cf;margin-top:12px}
+#project-pad h2{margin:0}.remove{margin-left:6px}
+nav button{padding:12px 14px}details[open] summary{color:#a5caff}
 </style></head>
 <body><header><a href="./">← Portfolio</a><div class="actions"><button id="show">Preview</button><button id="publish" class="primary">Publish changes</button></div></header>
 <main><h1>Portfolio editor</h1><p>Drafts stay in this browser. GitHub controls who can publish.</p>
@@ -26,9 +30,16 @@ footer{margin:18px 0 60px;display:flex;gap:12px;flex-wrap:wrap;align-items:cente
 <p id="error" role="alert"></p>
 <footer><span id="status" role="status">Loading…</span><button id="save">Save draft</button><button id="reset">Discard draft</button></footer>
 </main>
+<dialog id="project-pad">
+<div class="actions"><h2>Private project draft</h2><button id="pad-close">Close</button></div>
+<p>This scratchpad saves one project in this browser, separately from your website. It stays out of exports until you add it to Projects.</p>
+<div id="pad-fields"></div>
+<p role="status" id="pad-status"></p>
+<div class="actions"><button id="pad-save">Save privately</button><button id="pad-add" class="primary">Add to Projects</button><button id="pad-clear">Clear</button></div>
+</dialog>
 <dialog id="preview"><div class="actions"><strong>Draft preview</strong><button id="back">Back to editor</button></div><iframe title="Portfolio preview" sandbox="allow-scripts allow-popups allow-downloads"></iframe></dialog>
 <dialog id="steps"><h2>Publish through GitHub</h2>
 <p id="size"></p>
 <ol><li>Download the updated page. Keep its name exactly <strong>index.html</strong>. It includes your new uploads.</li><li>Open GitHub and sign in with an account that can write to SabbirLab/portfolio.</li><li>Choose the downloaded file, check the destination is <strong>main</strong> and click <strong>Commit changes</strong>. All published files and their history are public.</li></ol>
 <div class="actions"><a class="btn primary" id="export" download="index.html">Download index.html</a><a class="btn" href="https://github.com/SabbirLab/portfolio/upload/main" target="_blank" rel="noopener noreferrer">Open GitHub ↗</a><button id="done">Close</button></div></dialog>
-<script src="certificates.js"></script><script src="editor.js?v=1"></script></body></html>
+<script src="certificates.js"></script><script src="editor.js?v=lab1"></script></body></html>
