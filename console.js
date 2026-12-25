@@ -37,7 +37,7 @@
     const [verb,...args] = command.toLowerCase().split(/\s+/);
     const arg = args.join(' ');
     switch (verb) {
-      case 'help': return write('about · skills · research · contact\ngo lab               interactive demos\nprojects [keyword]   e.g. projects matlab\nopen 2               view project #2\ngo <section>         ' + [...pages.keys()].join(', ') + '\ntheme · admin · clear · exit');
+      case 'help': return write('about · skills · research · contact\ngo lab               interactive demos\nprojects [keyword]   e.g. projects matlab\nopen 2               view project #2\ngo <section>         ' + [...pages.keys()].join(', ') + '\ntheme · clear · exit');
       case 'about': case 'whoami': return write($('.copy h1').textContent + ' — ' + $('.discipline').textContent + '\n' + $('.copy p:not(.discipline)').textContent);
       case 'skills': return write(joinText('.skill-list span'));
       case 'research': return write(joinText('.interests h3'));
@@ -61,7 +61,6 @@
         term.close();
         return document.getElementById(pages.get(arg)).scrollIntoView();
       case 'theme': $('#theme').click(); return write('Theme switched.');
-      case 'admin': term.close(); return openPanel('admin');
       case 'clear': return output.replaceChildren();
       case 'exit': return term.close();
       default: write('Unknown portfolio command. Type help.');

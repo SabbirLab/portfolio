@@ -1,5 +1,7 @@
-# Portfolio editing guide
+# Updating the portfolio
 
-Use the [visual editor](https://sabbirlab.github.io/portfolio/editor.html) to update the homepage. Drafts save in your browser. Select **Preview** to check changes. Use **Publish changes** to download the updated page and upload it to GitHub as `index.html`.
+Sign in to GitHub with write access to [SabbirLab/portfolio](https://github.com/SabbirLab/portfolio). Edit `index.html` or upload a reviewed replacement. Check for newer commits before replacing the page. Keep local drafts and editing tools off the public site.
 
-See [README.md](README.md) for the publishing steps, supported uploads, terminal commands, local preview and recovery instructions. Keep the existing scripts, styles, fonts and assets in the repository when publishing the exported page.
+After committing to `main`, check [deployment history](https://github.com/SabbirLab/portfolio/actions) and verify the live page. To undo an update, restore the previous version from file history in a new commit.
+
+See [README.md](README.md) for local preview instructions.
