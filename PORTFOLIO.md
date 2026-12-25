@@ -1,7 +1,7 @@
 # Updating the portfolio
 
-Sign in to GitHub with write access to [SabbirLab/portfolio](https://github.com/SabbirLab/portfolio). Edit `index.html` or upload a reviewed replacement. Check for newer commits before replacing the page. Keep local drafts and editing tools off the public site.
+Choose **Admin Login** in the footer or run `admin` in the terminal. **Continue with GitHub** opens the homepage source on github.com. Sign in there if prompted. The portfolio does not collect account credentials.
 
-After committing to `main`, check [deployment history](https://github.com/SabbirLab/portfolio/actions) and verify the live page. To undo an update, restore the previous version from file history in a new commit.
+To publish a file from the offline visual editor, compare your export with the latest `index.html` first. Retain the current admin links and script versions. Use **Upload an edited homepage** to upload only the reviewed `index.html`. Publishing requires repository write access.
 
-See [README.md](README.md) for local preview instructions.
+See [README.md](README.md) for publishing and recovery steps.

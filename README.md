@@ -26,7 +26,9 @@ I study Electrical and Electronic Engineering at United International University
 
 ## Updating the portfolio
 
-Sign in to GitHub with write access to [SabbirLab/portfolio](https://github.com/SabbirLab/portfolio). Edit `index.html` or upload a reviewed replacement. Check for newer commits before replacing the page. Keep local drafts and editing tools off the public site.
+Choose **Admin Login** in the footer or run `admin` in the terminal. **Continue with GitHub** opens the homepage source on github.com. Sign in there if prompted. The portfolio does not collect account credentials.
+
+To publish a file from the offline visual editor, compare your export with the latest `index.html` first. Retain the current admin links and script versions. Use **Upload an edited homepage** to upload only the reviewed `index.html`. Publishing requires repository write access.
 
 After committing to `main`, check [deployment history](https://github.com/SabbirLab/portfolio/actions) and verify the live page. To undo an update, restore the previous version from file history in a new commit.
 
@@ -41,6 +43,7 @@ Select the floating **CLI** button or **Terminal** in the footer. Commands run i
 | `projects` or `projects matlab` | List projects or search by keyword |
 | `open 4` | Open the fourth project's engineering notes |
 | `go lab`, `go education` | Jump to a section |
+| `admin` | Open the GitHub sign-in and editing options |
 | `theme`, `clear`, `exit` | Switch theme, clear output or close the terminal |
 
 Use the up and down arrows for command history and Escape to close. Ctrl+K or Command+K opens project search on the main page.

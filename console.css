@@ -18,7 +18,10 @@ footer.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
 .utility h3{display:flex;gap:10px;align-items:center;font-size:18px;letter-spacing:-.02em}
 .utility h3 svg{color:var(--accent)}
 .dismiss,#command button{border-radius:50%;background:var(--fill);height:38px;width:38px;font-size:22px;flex:none}
+#admin{width:min(92%,440px)}
+#admin label{display:block;margin:22px 0 8px;font-size:13px;font-weight:700}
 #destination{width:100%;background:var(--panel);font:inherit;color:var(--text);padding:12px;border:1px solid var(--line);border-radius:10px}
+#github-admin{width:100%;margin-top:18px;color:var(--bg);font-weight:700}
 #terminal{font:13px/1.65 var(--mono)}
 #output{margin:16px 0;height:clamp(92px,34dvh,290px);overflow:auto;background:#0001;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;border-radius:12px;border:1px solid var(--line)}
 #output .entered{margin-top:12px;color:var(--green)}
@@ -39,4 +42,7 @@ body, input, textarea, select {font-family:Manrope,system-ui,sans-serif}
 h1,h2,h3,h4,.logo,.bar,.primary,.outline,.discipline,.filters button,summary {font-family:Jakarta,Manrope,sans-serif}
 p {line-height:1.7}
 #terminal,#line,#output,#command {font-family:JetBrains,monospace}
+#admin a:last-child {display:block;text-align:center;margin-top:6px}
+#admin #github-admin {display:flex}
+[data-theme=light] #admin #github-admin{color:white}
 @media(max-width:760px){#message input,#message textarea,#search{font-size:16px}}
