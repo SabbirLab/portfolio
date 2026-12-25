@@ -1,4 +1,4 @@
-# Sabbir Ahmed · Electrical & Electronic Engineering
+![Engineering portfolio • Web development](./cover.svg)
 
 [Live portfolio](https://sabbirlab.github.io/portfolio/) · [Deployment history](https://github.com/SabbirLab/portfolio/actions)
 
