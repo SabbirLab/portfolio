@@ -26,9 +26,9 @@ I study Electrical and Electronic Engineering at United International University
 
 ## Updating the portfolio
 
-Choose **Admin Login** in the footer or run `admin` in the terminal. **Continue with GitHub** opens the homepage source on github.com. Sign in there if prompted. The portfolio does not collect account credentials.
+Choose **Admin Login** in the footer or run `admin` in the terminal. Select **Open visual dashboard**. Sign in on GitHub as SabbirLab. The dashboard verifies the account before delivering any editing tools.
 
-To publish a file from the offline visual editor, compare your export with the latest `index.html` first. Retain the current admin links and script versions. Use **Upload an edited homepage** to upload only the reviewed `index.html`. Publishing requires repository write access.
+Edit the content and preview your changes. **Publish changes** prepares an updated `index.html`. Compare it with the latest version, then use **Open GitHub** to upload the reviewed file and commit it to `main`. The dashboard cannot commit automatically. Use **Lock dashboard** when finished. Sign out of GitHub separately on shared devices.
 
 After committing to `main`, check [deployment history](https://github.com/SabbirLab/portfolio/actions) and verify the live page. To undo an update, restore the previous version from file history in a new commit.
 
@@ -43,7 +43,7 @@ Select the floating **CLI** button or **Terminal** in the footer. Commands run i
 | `projects` or `projects matlab` | List projects or search by keyword |
 | `open 4` | Open the fourth project's engineering notes |
 | `go lab`, `go education` | Jump to a section |
-| `admin` | Open the GitHub sign-in and editing options |
+| `admin` | Open the private dashboard sign-in |
 | `theme`, `clear`, `exit` | Switch theme, clear output or close the terminal |
 
 Use the up and down arrows for command history and Escape to close. Ctrl+K or Command+K opens project search on the main page.
@@ -63,7 +63,7 @@ Open [the portfolio](http://127.0.0.1:8000/).
 | Files | Purpose |
 | --- | --- |
 | `index.html` | Public page, project content and embedded page data |
-| `editor.html`, `editor.js` | Retired editor URL and fallback for cached pages |
+| `editor.html`, `editor.js` | Dashboard sign-in link and fallback for cached pages |
 | `portfolio.css`, `console.css` | Layout, responsive styling, light and dark themes, card animation and dialogs |
 | `portfolio.js`, `profile.js` | Filters, search, image viewer, contact drafts, project links, clock and motion controls |
 | `lab.js`, `lab.css`, `waveform.png` | Interactive experiments, research cards and digital simulation waveform |
